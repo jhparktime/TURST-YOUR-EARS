@@ -3,9 +3,89 @@
   "dataset": "tye-ko-asr-v2-eval",
   "protocol": "ko-correction-v2",
   "manifest_sha256": "5cb529513c4835efa37494be8aed3b907e6514626268daef810b0e38eab2e4b9",
-  "updated_at": "2026-10-23T00:57:56.471194+00:00",
-  "entries": [],
-  "history": [],
+  "updated_at": "2026-11-28T17:24:17.547539+00:00",
+  "entries": [
+    {
+      "issue": 1,
+      "issue_url": "https://github.com/jhparktime/TURST-YOUR-EARS/issues/1",
+      "github_id": 27873693,
+      "github_login": "p030610",
+      "submitted_at": "2026-11-28T17:24:03Z",
+      "day_kst": "2026-11-29",
+      "body_sha256": "10cb55dfff68761a9d8075bf8f4090b5b578b0bfb5fa2a94c4db5a99dcf35426",
+      "team": "Hellcat",
+      "method": "Whisper large-v3/turbo/v2 LoRA + Qwen3-ASR FT (Train only), ROVER fusion, edit rescoring with audio (Whisper) + Korean LLM scores. Input: audio+draft.",
+      "code_url": "https://github.com/p030610/Speech-Recognition-Challenge-2026/tree/hellcat-tye/hellcat-tye",
+      "csv_sha256": "b83e07bc21a300736437bb3cbd91952ceb95ac393a23e0c007255b18491c0cb0",
+      "status": "accepted",
+      "metrics": {
+        "micro_cer": 1.3246134234883333,
+        "macro_cer": 1.2972097887488903,
+        "micro_wer": 16.437480012791813,
+        "cer_improvement_pp": 10.441722551682092,
+        "slot_restoration_rate": 85.58682223747427,
+        "harmful_edit_rate": 0.08990649724286742,
+        "correction_precision": 94.0422322775264,
+        "correction_f1": 89.61552281710385,
+        "unwanted_insertion_rate": 0.03813882532418002,
+        "clean_change_rate": 3.053435114503817,
+        "utterances": 409,
+        "counts": {
+          "errors": 239,
+          "draft_errors": 2123,
+          "characters": 18043,
+          "substitutions": 179,
+          "deletions": 31,
+          "insertions": 29,
+          "draft_substitutions": 1094,
+          "draft_deletions": 265,
+          "draft_insertions": 764
+        }
+      },
+      "rank": 1,
+      "submissions": 1
+    }
+  ],
+  "history": [
+    {
+      "issue": 1,
+      "issue_url": "https://github.com/jhparktime/TURST-YOUR-EARS/issues/1",
+      "github_id": 27873693,
+      "github_login": "p030610",
+      "submitted_at": "2026-11-28T17:24:03Z",
+      "day_kst": "2026-11-29",
+      "body_sha256": "10cb55dfff68761a9d8075bf8f4090b5b578b0bfb5fa2a94c4db5a99dcf35426",
+      "team": "Hellcat",
+      "method": "Whisper large-v3/turbo/v2 LoRA + Qwen3-ASR FT (Train only), ROVER fusion, edit rescoring with audio (Whisper) + Korean LLM scores. Input: audio+draft.",
+      "code_url": "https://github.com/p030610/Speech-Recognition-Challenge-2026/tree/hellcat-tye/hellcat-tye",
+      "csv_sha256": "b83e07bc21a300736437bb3cbd91952ceb95ac393a23e0c007255b18491c0cb0",
+      "status": "accepted",
+      "metrics": {
+        "micro_cer": 1.3246134234883333,
+        "macro_cer": 1.2972097887488903,
+        "micro_wer": 16.437480012791813,
+        "cer_improvement_pp": 10.441722551682092,
+        "slot_restoration_rate": 85.58682223747427,
+        "harmful_edit_rate": 0.08990649724286742,
+        "correction_precision": 94.0422322775264,
+        "correction_f1": 89.61552281710385,
+        "unwanted_insertion_rate": 0.03813882532418002,
+        "clean_change_rate": 3.053435114503817,
+        "utterances": 409,
+        "counts": {
+          "errors": 239,
+          "draft_errors": 2123,
+          "characters": 18043,
+          "substitutions": 179,
+          "deletions": 31,
+          "insertions": 29,
+          "draft_substitutions": 1094,
+          "draft_deletions": 265,
+          "draft_insertions": 764
+        }
+      }
+    }
+  ],
   "checks": [
     {
       "kind": "organizer_storage_check",

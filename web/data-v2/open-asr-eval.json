@@ -1,0 +1,73 @@
+{
+  "dataset": "tye-ko-asr-v2-eval",
+  "protocol": "ko-correction-v2",
+  "eval_manifest_sha256": "5cb529513c4835efa37494be8aed3b907e6514626268daef810b0e38eab2e4b9",
+  "systems": {
+    "SenseVoiceSmall CTC": {
+      "inputs": "audio",
+      "release_year": 2024,
+      "micro_cer": 1.601729202460788,
+      "macro_cer": 1.531681896499211,
+      "micro_wer": 5.580428525743524,
+      "slot_restoration_rate": 89.91077556623199,
+      "harmful_edit_rate": 0.5993766482857827,
+      "utterances": 409,
+      "character_errors": 289
+    },
+    "Qwen2.5-Omni-3B": {
+      "inputs": "audio",
+      "release_year": 2025,
+      "micro_cer": 13.94446599789392,
+      "macro_cer": 15.248999146747197,
+      "micro_wer": 31.37192196993924,
+      "slot_restoration_rate": 7.412491420727522,
+      "harmful_edit_rate": 2.4814193239031406,
+      "utterances": 409,
+      "character_errors": 2516
+    },
+    "Moonshine Tiny Korean": {
+      "inputs": "audio",
+      "release_year": 2025,
+      "micro_cer": 47.71379482347725,
+      "macro_cer": 47.92524905227548,
+      "micro_wer": 56.491845219059805,
+      "slot_restoration_rate": 48.661633493479755,
+      "harmful_edit_rate": 46.81730999760249,
+      "utterances": 409,
+      "character_errors": 8609
+    },
+    "Qwen3-ASR-0.6B · 4-bit": {
+      "inputs": "audio",
+      "release_year": 2026,
+      "micro_cer": 8.269134844538048,
+      "macro_cer": 8.129168527713452,
+      "micro_wer": 33.25871442276943,
+      "slot_restoration_rate": 54.289636238846946,
+      "harmful_edit_rate": 4.327499400623352,
+      "utterances": 409,
+      "character_errors": 1492
+    },
+    "Qwen3-ASR-1.7B · 4-bit": {
+      "inputs": "audio",
+      "release_year": 2026,
+      "micro_cer": 5.459180845757357,
+      "macro_cer": 5.219725392362125,
+      "micro_wer": 26.175247841381516,
+      "slot_restoration_rate": 57.035003431708994,
+      "harmful_edit_rate": 1.8161112443059217,
+      "utterances": 409,
+      "character_errors": 985
+    },
+    "Team 03 · SenseVoice + logistic selector": {
+      "inputs": "both",
+      "release_year": null,
+      "micro_cer": 1.2802748988527406,
+      "macro_cer": 1.2317056017737587,
+      "micro_wer": 5.180684362008314,
+      "slot_restoration_rate": 89.70487302676733,
+      "harmful_edit_rate": 0.3236633900743227,
+      "utterances": 409,
+      "character_errors": 231
+    }
+  }
+}

@@ -2,6 +2,20 @@
 (() => {
   const $ = id => document.getElementById(id);
   const english = {
+    modernTitle:"Open models on Public Eval",
+    modernIntro:"All rows use the same 409 utterances and scoring rules. The audio-only rows compare ASR models. Team 03 also uses the supplied draft and a selector fitted on Train.",
+    modernModel:"System",
+    modernRelease:"Release",
+    modernInput:"Inputs",
+    modernHarm:"Clean character harm \u2193",
+    modernRepair:"Error slot recovery \u2191",
+    modernData:"Download aggregate results",
+    modernReproduce:"Reproduce Team 03",
+    modernNote:"The comparison uses the public evaluation split. Model pretraining overlap with Zeroth Korean is unknown.",
+    modernAudio:"Audio",
+    modernBoth:"Audio + draft",
+    modernTeam:"Team 03 \u00b7 SenseVoice + logistic selector",
+    modernJump:"Compare open ASR models on Public Eval",
     ruleInputs:"Inputs: audio-only, draft-only and audio+draft methods may all enter. Disclose the inputs used with your result.",
     evalOption:"Public Eval · participant results",
     testOption:"Private Test · baseline comparison",

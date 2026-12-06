@@ -32,6 +32,6 @@
 
 작업은 순차 처리하며, 실행 시 아직 처리하지 않은 제출을 다시 확인합니다. 일시 실패한 경우 운영자가 Actions의 **Record public Eval submissions**를 다시 실행하면 누락된 제출을 재처리합니다. 등록 버튼을 누르지 않은 로컬 파일은 수집하지 않습니다.
 
-별도 상시 서버 없이 GitHub Pages·공개 저장소·표준 GitHub 호스팅 러너를 이용합니다. [공개 저장소의 표준 러너 실행은 무료](https://docs.github.com/en/billing/concepts/product-billing/github-actions)이며, 유료 호스팅이나 대용량 러너를 사용하지 않습니다. 서비스 정책·이용 제한은 GitHub 기준을 따릅니다. 리더보드 데이터의 원본은 [public-eval.json](https://raw.githubusercontent.com/jhparktime/TURST-YOUR-EARS/leaderboard-data/public-eval.json)입니다.
+별도 상시 서버 없이 GitHub Pages·공개 저장소·표준 GitHub 호스팅 러너를 이용합니다. [공개 저장소의 표준 러너 실행은 무료](https://docs.github.com/en/billing/concepts/product-billing/github-actions)이며, 유료 호스팅이나 대용량 러너를 사용하지 않습니다. 서비스 정책·이용 제한은 GitHub 기준을 따릅니다. 리더보드 데이터의 원본은 [public-eval.json](https://raw.githubusercontent.com/jhparktime/TURST-YOUR-EARS/refs/heads/leaderboard-data/public-eval.json)입니다.
 
 수업 제출 HTML은 개인 채점기를 내장하고, 리더보드 기록은 같은 공개 원본을 온라인으로 조회합니다. 오프라인에서는 개인 채점·기록을 사용할 수 있지만 리더보드 기록 갱신은 인터넷 연결이 필요합니다.

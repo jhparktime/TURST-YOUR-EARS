@@ -27,8 +27,10 @@ def build(output):
     if assets['baselines']['dataset']!='tye-ko-asr-v2':
         raise ValueError('Wrong v2 baseline aggregate asset.')
     html=(web/'index.html').read_text()
-    html=html.replace('<script src="config-v2.js"></script>',
-        '<script>window.TYE_V2_EMBEDDED='+safe_json(assets)+';</script>\n<script>'+ (web/'config-v2.js').read_text()+'</script>')
+    config='<script>window.TYE_V2_EMBEDDED='+safe_json(assets)+';</script>\n<script>'+(web/'config-v2.js').read_text()+'</script>'
+    html,count=re.subn(r'<script src="config-v2\.js(?:\?[^"<>]*)?"></script>',lambda _: config,html)
+    if count!=1:
+        raise ValueError('Expected exactly one workshop configuration script.')
     for name in ('scorer.js','scorer-v2.js','leaderboard-v2.js','public-results-v2.js','community-v2.js','v2-app.js'):
         source=(web/name).read_text()
         if '</script' in source.lower():
@@ -41,6 +43,8 @@ def build(output):
     html=html.replace('href="data-v2/eval-copy.csv"','href="data:text/csv;base64,'+assets['copy_csv']+'"')
     for name,url in [('data-v2/baselines.json','https://github.com/jhparktime/TURST-YOUR-EARS/blob/main/web/data-v2/baselines.json'),
                      ('scorer-v2.js','https://github.com/jhparktime/TURST-YOUR-EARS/blob/main/web/scorer-v2.js'),
+                     ('data-v2/open-asr-eval.json','https://jhparktime.github.io/TURST-YOUR-EARS/data-v2/open-asr-eval.json'),
+                     ('downloads/team03-core-logistic-reproduce.zip','https://jhparktime.github.io/TURST-YOUR-EARS/downloads/team03-core-logistic-reproduce.zip'),
                      ('stress.html','https://jhparktime.github.io/TURST-YOUR-EARS/stress.html'),
                      ('archive-v1.html','https://jhparktime.github.io/TURST-YOUR-EARS/archive-v1.html')]:
         html=html.replace('href="'+name+'"','href="'+url+'"')

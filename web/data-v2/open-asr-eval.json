@@ -58,6 +58,20 @@
       "utterances": 409,
       "character_errors": 985
     },
+    "Nemotron 3.5 Streaming 0.6B": {
+      "inputs": "audio",
+      "release_year": 2026,
+      "micro_cer": 5.38158842764507,
+      "macro_cer": 5.379960645888145,
+      "micro_wer": 31.8676047329709,
+      "slot_restoration_rate": 73.50720658888126,
+      "harmful_edit_rate": 3.002877007911772,
+      "utterances": 409,
+      "character_errors": 971,
+      "model": "mlx-community/nemotron-3.5-asr-streaming-0.6b",
+      "revision": "e550040c0478027ed679b2b6b0d055502c103663",
+      "predictions_sha256": "715814e26c7b9089bd3b3147322ff16cbcd168409c8e3c795dd203adb43fdd8a"
+    },
     "Team 03 · SenseVoice + logistic selector": {
       "inputs": "both",
       "release_year": null,

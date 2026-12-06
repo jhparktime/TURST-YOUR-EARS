@@ -3,8 +3,48 @@
   "dataset": "tye-ko-asr-v2-eval",
   "protocol": "ko-correction-v2",
   "manifest_sha256": "5cb529513c4835efa37494be8aed3b907e6514626268daef810b0e38eab2e4b9",
-  "updated_at": "2026-11-28T17:24:17.547539+00:00",
+  "updated_at": "2026-12-06T11:45:51.470257+00:00",
   "entries": [
+    {
+      "issue": 2,
+      "issue_url": "https://github.com/jhparktime/TURST-YOUR-EARS/issues/2",
+      "github_id": 209869190,
+      "github_login": "jhparktime",
+      "submitted_at": "2026-12-06T11:45:36Z",
+      "day_kst": "2026-12-06",
+      "body_sha256": "06a7c5a7fd546c4e87ae1eed5a94e55e741be611132b84c24163acace3a18959",
+      "team": "Team 03",
+      "method": "SenseVoiceSmall CTC beam + five speed views, Whisper/Qwen3-ASR agreement, and a Train-only logistic edit selector. Input: audio + draft.",
+      "code_url": "https://github.com/jhparktime/TURST-YOUR-EARS/blob/46c91daf5d1aff7fa3765efe46353df7302d98c7/docs/team03-public-eval.md",
+      "csv_sha256": "ede1b6d70db87b7471a98799e6636cbf34c2be938a2686a3019d2d692889866a",
+      "status": "accepted",
+      "metrics": {
+        "micro_cer": 1.2802748988527406,
+        "macro_cer": 1.2317056017737587,
+        "micro_wer": 5.180684362008314,
+        "cer_improvement_pp": 10.486061076317686,
+        "slot_restoration_rate": 89.70487302676733,
+        "harmful_edit_rate": 0.3236633900743227,
+        "correction_precision": 91.46256123163052,
+        "correction_f1": 90.57519057519058,
+        "unwanted_insertion_rate": 0.09807126511932004,
+        "clean_change_rate": 2.2900763358778624,
+        "utterances": 409,
+        "counts": {
+          "errors": 231,
+          "draft_errors": 2123,
+          "characters": 18043,
+          "substitutions": 139,
+          "deletions": 56,
+          "insertions": 36,
+          "draft_substitutions": 1094,
+          "draft_deletions": 265,
+          "draft_insertions": 764
+        }
+      },
+      "rank": 1,
+      "submissions": 1
+    },
     {
       "issue": 1,
       "issue_url": "https://github.com/jhparktime/TURST-YOUR-EARS/issues/1",
@@ -42,7 +82,7 @@
           "draft_insertions": 764
         }
       },
-      "rank": 1,
+      "rank": 2,
       "submissions": 1
     }
   ],
@@ -79,6 +119,44 @@
           "substitutions": 179,
           "deletions": 31,
           "insertions": 29,
+          "draft_substitutions": 1094,
+          "draft_deletions": 265,
+          "draft_insertions": 764
+        }
+      }
+    },
+    {
+      "issue": 2,
+      "issue_url": "https://github.com/jhparktime/TURST-YOUR-EARS/issues/2",
+      "github_id": 209869190,
+      "github_login": "jhparktime",
+      "submitted_at": "2026-12-06T11:45:36Z",
+      "day_kst": "2026-12-06",
+      "body_sha256": "06a7c5a7fd546c4e87ae1eed5a94e55e741be611132b84c24163acace3a18959",
+      "team": "Team 03",
+      "method": "SenseVoiceSmall CTC beam + five speed views, Whisper/Qwen3-ASR agreement, and a Train-only logistic edit selector. Input: audio + draft.",
+      "code_url": "https://github.com/jhparktime/TURST-YOUR-EARS/blob/46c91daf5d1aff7fa3765efe46353df7302d98c7/docs/team03-public-eval.md",
+      "csv_sha256": "ede1b6d70db87b7471a98799e6636cbf34c2be938a2686a3019d2d692889866a",
+      "status": "accepted",
+      "metrics": {
+        "micro_cer": 1.2802748988527406,
+        "macro_cer": 1.2317056017737587,
+        "micro_wer": 5.180684362008314,
+        "cer_improvement_pp": 10.486061076317686,
+        "slot_restoration_rate": 89.70487302676733,
+        "harmful_edit_rate": 0.3236633900743227,
+        "correction_precision": 91.46256123163052,
+        "correction_f1": 90.57519057519058,
+        "unwanted_insertion_rate": 0.09807126511932004,
+        "clean_change_rate": 2.2900763358778624,
+        "utterances": 409,
+        "counts": {
+          "errors": 231,
+          "draft_errors": 2123,
+          "characters": 18043,
+          "substitutions": 139,
+          "deletions": 56,
+          "insertions": 36,
           "draft_substitutions": 1094,
           "draft_deletions": 265,
           "draft_insertions": 764

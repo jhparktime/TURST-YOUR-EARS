@@ -2,6 +2,15 @@
 (() => {
   const $ = id => document.getElementById(id);
   const english = {
+    sweepTitleeval:"Public Eval · System comparison",
+    sweepEvalScope:"409 utterances and 18,043 reference characters. In the December 11 comparison, Team 03 Final had 146 errors and Hellcat, the registered leader at the time, had 161. Final is an unregistered candidate. Current registered scores appear below.",
+    measuredRank:"Comparison rank",
+    charErrors:"Character errors",
+    cleanHarmPct:"Clean character harm ↓",
+    unregistered:"Unregistered candidate",
+    sweepTitletest:"Private Test · System comparison",
+    sweepTestScope:"1,750 utterances and 74,358 reference characters. The 13 systems shown here were scored on the same private audio. Hellcat has no Private Test measurement and is unranked.",
+    registeredTitle:"Public Eval · Registered results and baselines",
     modernTitle:"Open models on Public Eval",
     modernIntro:"All rows use the same 409 utterances and scoring rules. The audio-only rows compare ASR models. Team 03 also uses the supplied draft and a selector fitted on Train.",
     modernModel:"System",
@@ -17,9 +26,10 @@
     modernTeam:"Team 03 \u00b7 SenseVoice + logistic selector",
     modernJump:"Compare open ASR models on Public Eval",
     ruleInputs:"Inputs: audio-only, draft-only and audio+draft methods may all enter. Disclose the inputs used with your result.",
-    evalOption:"Public Eval · participant results",
-    testOption:"Private Test · baseline comparison",
+    evalOption:"Public Eval · 409 utterances",
+    testOption:"Private Test · 1,750 utterances",
     benchmarkTestCaption:"Organizer baseline measurements on Private Test · lower CER is better · CER and harmful edits are percentages",
+    presentationNav:"Method & Results",
     leaderboardNav:"Leaderboard",
     datasetNav:"Dataset",
     evaluationNav:"Evaluation",
@@ -144,9 +154,9 @@
     ruleTeam:"Teams: one or two members; one team per person. Identify the team and method when sharing results.",
     rulesIntro:"Public Eval scoring is unlimited. The following rules keep comparisons fair.",
     rulesTitle:"Competition rules",
-    privatePolicy:"The private Test contains 1,750 recordings / four hours for organizer-run final evaluation. Its leaderboard values are fixed baseline measurements. Public Eval and browser scoring are available now. An online Test round will have a separate schedule and team-key announcement.",
+    privatePolicy:"Organizers evaluate the 1,750 private utterances (four hours). Select Private Test on the leaderboard to see measured results for the final system and comparison models. Participant CSV registration is available on Public Eval.",
     methodCTA:"Baseline configurations",
-    leaderboardNote:"Public Eval displays organizer baselines, registered team bests and your current local result. Private Test displays organizer baselines only. Publishing a participant result requires separate registration. Exactly equal unrounded CER values share a rank.",
+    leaderboardNote:"The table includes each registered team’s best result and organizer baselines. Your latest browser score appears for comparison. Public registration is separate. Equal unrounded CERs share a rank.",
     rulesCTA:"Read the rules",
     notebookScope:"The CPU example is a text-only starter, separate from the Qwen models in the leaderboard.",
     evalNotebook:"02 Evaluation notebook",
@@ -214,10 +224,10 @@
     metricHarm:'Harmful edits, unwanted insertions and Clean changes measure preservation of originally correct text.',
     metricGroups:"Results are reported by draft-error type and draft generator. Secondary metrics align reference, draft and prediction characters to measure error repair and preservation of correct content.",
     scorerLink:'Python evaluator',browserLink:'Browser evaluator',benchmarkTitle:'Baseline measurements',
-    comparison:"Compare your model with organizer reference scores and registered team bests. Start by beating Copy, then aim for Whisper. Score your CSV for an immediate comparison, and register it to share the record with other participants.",
+    comparison:"Choose a split to compare systems on the same utterances. Public Eval also includes the registered participant leaderboard.",
     overlap:"Whisper and Qwen also generated the drafts. Each model’s Audio-only output equals Copy on its own source subset. Compare both overall and source-specific results.",
     splitLabel:'Displayed split',improvement:'Gain ↑',restoration:'Slot repair ↑',harm:'Harmful edits ↓',insertion:'Unwanted insertions ↓',sourceDetails:'CER by draft generator',
-    benchmarkLimits:"The three Qwen conditions use the same checkpoint. Pretraining exposure to the public source corpus cannot be ruled out.",allMetrics:"All metrics and condition results (JSON)",
+    benchmarkLimits:"The three Qwen conditions use the same checkpoint. Pretraining exposure to the public source corpus cannot be ruled out.",allMetrics:"Full baseline metrics and condition results (JSON)",
     publicTitle:"Public Eval — score on the website",publicText:"Try Copy to score all 409 drafts. Scoring alone processes files locally and saves the latest 20 results in this browser. Public leaderboard registration is separate; read the public-sharing notice below before submitting.",
     csvLabel:'Prediction CSV (maximum 2 MiB)',scoreButton:'Score public Eval',saveButton:'Save all metrics as JSON',
     privateTitle:"Private Test evaluation",privateClosed:"Private Test uses organizer-run evaluation; public Eval scoring is available above.",
@@ -264,7 +274,13 @@ loading:'공개 평가 데이터를 불러오는 중입니다…',ready:'공개 
   function rowFor(body,values){const row=document.createElement('tr');values.forEach((value,i)=>cell(row,value,i>0));body.append(row);return row}
   function duration(seconds){const total=Math.round(seconds),h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;return language==='en'?`${h}h ${m}m ${s}s`:`${h}시간 ${m}분 ${s}초`}
   function renderData(){if(!metadata)return;$('dataRows').replaceChildren();for(const split of ['train','eval','test']){const value=metadata.splits[split];rowFor($('dataRows'),[split,value.utterances,duration(value.duration_seconds),t(split==='test'?'private':'public'),percent(value.draft_micro_cer)])}}
-  function renderBenchmarks(){if(!baselines)return;const split=$('benchmarkSplit').value;$('benchmarkRows').replaceChildren();$('sourceRows').replaceChildren();$('benchmarkStatus').textContent=t(split==='test'?'benchmarkTestCaption':'benchmarkCaption');
+  function renderBenchmarks(){
+    const split=$('benchmarkSplit').value;
+    $('sweep-eval').hidden=split!=='eval';
+    $('sweep-test').hidden=split!=='test';
+    $('registered-eval').hidden=split!=='eval';
+    if(!baselines)return;
+    $('benchmarkRows').replaceChildren();$('sourceRows').replaceChildren();$('benchmarkStatus').textContent=t(split==='test'?'benchmarkTestCaption':'benchmarkCaption');
     for(const entry of TYELeaderboard.rank([...baselines.entries,...(window.TYECommunity?.entries()||[])],split,lastResult)){const m=entry.metrics;
       const row=document.createElement('tr');cell(row,entry.rank,true);cell(row,entry.local?t(resultKind==='demo'?'demoName':'localName'):entry.baseline);cell(row,percent(m.micro_cer),true);cell(row,Number(m.cer_improvement_pp).toFixed(2)+(language==='en'?' pp':'%p'),true);cell(row,percent(m.harmful_edit_rate),true);if(entry.local)row.className='my-result';if(entry.shared)row.className='shared-result';$('benchmarkRows').append(row);
       if(!entry.local)for(const [source,value]of Object.entries(m.sources||{}))rowFor($('sourceRows'),[entry.baseline,source,value.utterances,percent(value.draft_cer),percent(value.cer)]);
@@ -286,6 +302,7 @@ loading:'공개 평가 데이터를 불러오는 중입니다…',ready:'공개 
   }
   function render(){document.documentElement.lang=language;for(const [node,original]of originals)node.textContent=language==='en'?english[node.dataset.t]||original:original;$('language').textContent=language==='ko'?'English':'한국어';$('language').setAttribute('aria-label',language==='ko'?'Switch to English':'한국어로 전환');$('publicStatus').textContent=publicError||t(publicState);$('privateStatus').textContent=t(privateState);$('privateLive').hidden=privateState!=='privateOpen';for(const audio of document.querySelectorAll('[data-audio-kind]'))audio.setAttribute('aria-label',t(audio.dataset.audioKind==='repair'?'exampleRepair':'examplePreserve'));renderData();renderBenchmarks();renderResult();renderQuizzes();document.dispatchEvent(new Event('tye:render'))}
   document.addEventListener('tye:community',()=>{renderBenchmarks();renderResult()});
+  if(new URLSearchParams(location.search).get('split')==='test')$('benchmarkSplit').value='test';
   $('language').onclick=()=>{language=language==='ko'?'en':'ko';try{localStorage.setItem('tye-v2-language',language)}catch(e){}render()};$('benchmarkSplit').onchange=renderBenchmarks;
   function scorePublic(file){return new Promise((resolve,reject)=>{let url='public-eval-worker-v2.js',owned=false;if(window.TYE_V2_EMBEDDED){url=URL.createObjectURL(new Blob([window.TYE_V2_EMBEDDED.scorer+'\n'+window.TYE_V2_EMBEDDED.scorer_v2+'\n'+window.TYE_V2_EMBEDDED.worker],{type:'text/javascript'}));owned=true}const worker=new Worker(url);const close=()=>{clearTimeout(timer);worker.terminate();if(owned)URL.revokeObjectURL(url)};const timer=setTimeout(()=>{close();reject(new Error(t('failure')))},60000);worker.onmessage=({data})=>{close();data.error?reject(new Error(data.error)):resolve(data.result)};worker.onerror=()=>{close();reject(new Error(t('failure')))};file.arrayBuffer().then(csv=>worker.postMessage({csv,manifest},[csv])).catch(e=>{close();reject(e)})})}
   $('publicFile').onchange=()=>{window.TYECommunity?.reset();lastResult=null;publicError='';publicState=manifest?'ready':'loading';render()};

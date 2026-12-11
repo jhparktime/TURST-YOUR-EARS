@@ -45,6 +45,7 @@ def build(output):
                      ('scorer-v2.js','https://github.com/jhparktime/TURST-YOUR-EARS/blob/main/web/scorer-v2.js'),
                      ('data-v2/open-asr-eval.json','https://jhparktime.github.io/TURST-YOUR-EARS/data-v2/open-asr-eval.json'),
                      ('downloads/team03-core-logistic-reproduce.zip','https://jhparktime.github.io/TURST-YOUR-EARS/downloads/team03-core-logistic-reproduce.zip'),
+                     ('./presentation.html','https://jhparktime.github.io/TURST-YOUR-EARS/presentation.html'),
                      ('stress.html','https://jhparktime.github.io/TURST-YOUR-EARS/stress.html'),
                      ('archive-v1.html','https://jhparktime.github.io/TURST-YOUR-EARS/archive-v1.html')]:
         html=html.replace('href="'+name+'"','href="'+url+'"')

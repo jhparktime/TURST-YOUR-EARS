@@ -8,6 +8,7 @@ body{margin:28px auto;padding:0 20px;max-width:1080px;color:#202020;background:w
 .challenge-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px;margin:18px 0 0;padding-top:14px;border-top:1px solid #bbb;text-align:left}.challenge-meta div{min-width:0}.challenge-meta dt{font-size:12px;color:#555;letter-spacing:.04em}.challenge-meta dd{margin:3px 0 0;font-size:16px;overflow-wrap:anywhere}.challenge-meta code{font-size:13px}@media(max-width:700px){.challenge-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.challenge-meta dd{font-size:15px}}
 .shared-registration{border-top:1px solid #aaa;margin-top:24px;padding-top:4px}.shared-registration input[type=text],.shared-registration input[type=url],.shared-registration textarea{display:block;box-sizing:border-box;width:100%;max-width:650px;padding:7px;border:1px solid #999;border-radius:0;font:15px/1.5 sans-serif}.shared-registration textarea{max-width:100%;overflow-wrap:anywhere;font:12px/1.4 monospace}.sharing-consent{display:flex;align-items:start;gap:9px}.sharing-consent input{margin-top:7px}.shared-result td{background:#f2f7f0}.shared-summary{margin:18px 0;border-block:1px solid #bbb;padding:8px 0}.shared-summary td{overflow-wrap:anywhere}.shared-summary table{min-width:620px}#local-history table{min-width:450px}
 .participation-reasons{list-style:none;padding-left:0}.participation-reasons li{margin:18px 0}.participation-reasons h3{margin:0}.participation-reasons p{margin:5px 0}.result-diagnostics{display:grid;grid-template-columns:1fr 1fr;gap:15px;border-block:1px solid #bbb;padding:12px 0}.result-diagnostics dt{font-size:15px}.result-diagnostics dd{margin:3px 0 0;font-size:22px;color:#253f53;font-variant-numeric:tabular-nums}@media(max-width:450px){.result-diagnostics{grid-template-columns:1fr;gap:8px}}
+th.team-name,th[data-t="teamMethod"],th[data-t="modernTeam"],tr[data-team="Hellcat"] .registered-name,tr[data-team="Team 03"] .registered-name{color:#1d4ed8}
 </style></head><body>
 <a class="skip" href="#main" data-t="skip">본문으로 건너뛰기</a>
 <div class="language"><button id="language" type="button" aria-label="Switch language">English</button></div>
@@ -49,10 +50,10 @@ python -m scripts.evaluate --references datasets/tye-ko-asr-v2/eval/references.j
 <section id="baselines"><h2>Leaderboard</h2><p><a href="#modern-eval" data-t="modernJump">공개 ASR 모델 비교 보기</a></p><p data-t="comparison">분할을 고르면 같은 발화를 평가한 시스템끼리 비교할 수 있습니다. Public Eval에서는 GitHub에 등록된 참가 기록도 확인할 수 있습니다.</p><label><span data-t="splitLabel">표시할 분할</span> <select id="benchmarkSplit"><option value="eval" data-t="evalOption">Public Eval · 409발화</option><option value="test" data-t="testOption">Private Test · 1,750발화</option></select></label>
 <div id="sweep-eval">
 <h3 data-t="sweepTitleeval">Public Eval · 시스템 성능 비교</h3>
-<p data-t="sweepEvalScope">409발화 · 정답 18,043자. 12월 11일 비교에서 Team 03 Final은 146오류였고, 당시 등록 1위 Hellcat은 161오류였습니다. Final은 미등록 후보입니다. 현재 등록 기록은 아래 참가 기록 표에서 확인하세요.</p>
+<p data-t="sweepEvalScope">409발화 · 정답 18,043자. 12월 11일 비교에서 Team 03의 음향 기반 선택적 교정은 146오류였고, 당시 등록 1위 Hellcat (@p030610)은 161오류였습니다. 146오류는 운영자 비교 실험의 측정값입니다. GitHub에 등록된 참가 점수는 아래 표에서 확인하세요.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col"><span data-t="measuredRank">비교 순위</span></th><th scope="col">System</th><th scope="col" class="num"><span data-t="charErrors">문자 오류 수</span></th><th scope="col" class="num">Micro CER ↓</th><th scope="col" class="num"><span data-t="cleanHarmPct">정상 문자 훼손률 ↓</span></th></tr></thead><tbody>
-<tr><td class="num">1</td><th scope="row">Team 03 Final · <span data-t="unregistered">미등록 후보</span></th><td class="num">146</td><td class="num">0.8092%</td><td class="num">0.1199%</td></tr>
-<tr><td class="num">2</td><th scope="row">Hellcat</th><td class="num">161</td><td class="num">0.8923%</td><td class="num">0.0599%</td></tr>
+<tr><td class="num">1</td><th scope="row" data-t="teamMethod">Team 03 · 음향 기반 선택적 교정</th><td class="num">146</td><td class="num">0.8092%</td><td class="num">0.1199%</td></tr>
+<tr><td class="num">2</td><th scope="row" class="team-name">Hellcat · @p030610</th><td class="num">161</td><td class="num">0.8923%</td><td class="num">0.0599%</td></tr>
 <tr><td class="num">3</td><th scope="row">SenseVoiceSmall CTC</th><td class="num">289</td><td class="num">1.6017%</td><td class="num">0.5994%</td></tr>
 <tr><td class="num">4</td><th scope="row">Fun-ASR MLT Nano</th><td class="num">597</td><td class="num">3.3088%</td><td class="num">2.0918%</td></tr>
 <tr><td class="num">5</td><th scope="row">Qwen3-ASR 1.7B · BF16 (final component)</th><td class="num">810</td><td class="num">4.4893%</td><td class="num">1.3066%</td></tr>
@@ -68,9 +69,9 @@ python -m scripts.evaluate --references datasets/tye-ko-asr-v2/eval/references.j
 </tbody></table></div></div>
 <div id="sweep-test" hidden>
 <h3 data-t="sweepTitletest">Private Test · 시스템 성능 비교</h3>
-<p data-t="sweepTestScope">1,750발화 · 정답 74,358자. 표에 포함된 13개 시스템을 동일한 비공개 발화로 비교했습니다. Hellcat의 Test 측정값은 없어 순위에서 제외했습니다.</p>
+<p data-t="sweepTestScope">1,750발화 · 정답 74,358자. 표에 포함된 13개 시스템을 동일한 비공개 발화로 비교했습니다. Hellcat (@p030610)의 Test 측정값은 없어 순위에서 제외했습니다.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col"><span data-t="measuredRank">비교 순위</span></th><th scope="col">System</th><th scope="col" class="num"><span data-t="charErrors">문자 오류 수</span></th><th scope="col" class="num">Micro CER ↓</th><th scope="col" class="num"><span data-t="cleanHarmPct">정상 문자 훼손률 ↓</span></th></tr></thead><tbody>
-<tr><td class="num">1</td><th scope="row">Team 03 Final</th><td class="num">795</td><td class="num">1.0692%</td><td class="num">0.1470%</td></tr>
+<tr><td class="num">1</td><th scope="row" data-t="teamMethod">Team 03 · 음향 기반 선택적 교정</th><td class="num">795</td><td class="num">1.0692%</td><td class="num">0.1470%</td></tr>
 <tr><td class="num">2</td><th scope="row">SenseVoiceSmall CTC</th><td class="num">1,286</td><td class="num">1.7295%</td><td class="num">0.5576%</td></tr>
 <tr><td class="num">3</td><th scope="row">Fun-ASR MLT Nano</th><td class="num">2,647</td><td class="num">3.5598%</td><td class="num">2.0057%</td></tr>
 <tr><td class="num">4</td><th scope="row">Qwen3-ASR 1.7B · BF16 (final component)</th><td class="num">2,828</td><td class="num">3.8032%</td><td class="num">1.1556%</td></tr>

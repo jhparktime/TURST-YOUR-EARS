@@ -46,18 +46,35 @@ ins,del{padding:0 2px}ins{color:var(--green);text-decoration:underline}del{color
 .words{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}
 .word{display:inline-block;border:1px solid var(--line);padding:4px 9px;border-radius:3px;font-size:.96rem}.word.current{border-color:#727b88}.word.edited{border-color:var(--blue);background:var(--tint);color:var(--blue)}
 .readout{min-height:2.8em;font-size:.92rem;color:var(--ink)}
-.arch{display:block;width:100%;height:auto}.edge,.route-active{fill:none;stroke:#a5aebb;stroke-width:1;vector-effect:non-scaling-stroke}
-.route-active{stroke:var(--blue);stroke-dasharray:3 6;animation:flow 1.3s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-27}}
-.node{cursor:pointer}.node rect{fill:#fff;stroke:#cbd1db;vector-effect:non-scaling-stroke}.node[aria-pressed=true] rect,.node:focus-visible rect{stroke:var(--blue);stroke-width:2;fill:var(--tint)}
-.node text{text-anchor:middle;fill:var(--ink);font-size:15px;font-weight:600}.node .number{fill:var(--muted);font:11px var(--mono)}.branch{fill:var(--muted);font:12px var(--mono)}
-.description{margin:8px auto 0;padding:12px 0;border-top:1px solid var(--line)}.description p{margin-top:5px}
+#pipeline{background:#fff;color:#24332e;padding:20px clamp(8px,2vw,24px);box-sizing:border-box}
+#pipeline .fighead{align-items:center;border-bottom:1px solid #d7dcd3;padding-bottom:12px}
+#pipeline .fighead h3{font:600 clamp(21px,3vw,32px)/1.25 Georgia,"AppleMyungjo",serif;margin:0}
+#pipeline .fighead small{display:block;font:12px var(--mono);color:#53665e;margin-bottom:5px}
+.arch{display:block;width:100%;height:auto}
+.arch-edge{fill:none;stroke-width:1.3}.arch-edge.selected{stroke-width:2.2}
+.arch-node{--paper:#f2f6ef;--stroke:#78928a;--tone:#325c4c;cursor:pointer}
+.arch-node.draft,.arch-node.base{--paper:#f7f1e8;--stroke:#b1a08b;--tone:#765334}
+.arch-node.gate,.arch-node.output{--paper:#eff3f7;--stroke:#8494a5;--tone:#334f6b}
+.arch-node.train{--paper:#f7f7f3;--stroke:#9da7a3;--tone:#55615b}
+.arch-node .panel,.arch-node .sheet{fill:var(--paper);stroke:var(--stroke);stroke-width:1}
+.arch-node .sheet{fill:#e9eee7}
+.arch-node.audio .panel,.arch-node.draft .panel{fill:transparent;stroke:transparent}
+.arch-node.train .panel{stroke-dasharray:4 3}
+.arch-node[aria-pressed=true] .panel,.arch-node:focus-visible .panel{stroke:var(--tone);stroke-width:2}
+.arch-node text{fill:#202e29}
+.arch-node .arch-tag{fill:var(--tone);font:600 10px var(--mono);letter-spacing:.65px}
+.arch-node .arch-name{font-size:18px;font-weight:650}.arch-node .arch-detail,.arch-node .arch-excerpt{font-size:13px}
+.arch-node .arch-small{font-size:11px;fill:#4f5d57}.arch-node .changed{fill:var(--tone);font-weight:750;text-decoration:underline}
+.arch-node .signal{stroke:#477765;stroke-width:1.5}.arch-node .rule{stroke:var(--stroke);opacity:.55}
+#pipeline .description{max-width:none;margin:0;padding:12px 4px 0;border-top:1px solid #d7dcd3}
+#pipeline .description p{margin:4px 0;font-size:.95rem}
 .protocol{padding-left:1.3em}.protocol li{margin-bottom:7px}
 #results .wide{margin-top:28px}
 .tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
 .chart{padding:8px 0 18px}
 .bar-row{display:grid;grid-template-columns:minmax(130px,1fr) 1.6fr 6em;gap:12px;align-items:center;margin:9px 0;font-size:.92rem}
 .rail{border-left:1px solid #9da6b4;background:#f4f5f7}.bar{display:block;background:#cbd5e1;height:10px;width:0;transition:width .5s ease-out}
+.team-name{color:var(--blue)}
 .best{color:var(--blue);font-weight:650}.best .bar{background:var(--blue)}.value{text-align:right}
 summary{cursor:pointer;color:var(--blue);font-size:.94rem}
 table{border-collapse:collapse;width:100%;font-size:.9rem;margin:12px 0}th,td{text-align:right;padding:7px;border-bottom:1px solid var(--line)}th:first-child{text-align:left}td{white-space:nowrap}tr.best{background:var(--tint)}
@@ -78,12 +95,12 @@ pre{background:#f9fafb;border:1px solid var(--line);padding:18px;white-space:pre
 <div class="links"><a href="./index.html#baselines">Leaderboard ↗</a><a href="https://github.com/jhparktime/TURST-YOUR-EARS">GitHub ↗</a><a href="#pipeline">Jump to Pipeline ↓</a></div>
 <ol class="contribs" aria-label="세 가지 기여"><li><b>언제 고치지 않을까</b>초안의 32.0%는 이미 정답입니다. 고친 오류와 함께 원래 맞던 글자의 훼손도 측정했습니다.</li>
 <li><b>원음에 근거해 수정</b>프레임 불확실성과 모델 간 합의를 확인해 정상 문자 훼손을 <strong>20자(0.1199%)</strong>로 제한했습니다.</li>
-<li><b>동결한 후보로 검증</b>원본 전사로 선택기를 재학습했습니다. 공개 등록 1위 Hellcat보다 <strong>15오류 적은</strong> 미등록 후보입니다.</li></ol></div></section>
+<li><b>교정 규칙을 공개 데이터로 검증</b>학습용 472개 발화를 화자별로 나눠 교정 규칙을 정했습니다. 이 규칙을 공개 평가 409개 발화에 적용한 결과, <strong>문자 오류는 146개</strong>였습니다.</li></ol></div></section>
 
 <section id="problem"><div class="prose"><p class="label">문제 재정의</p><h2 lang="en">Why Post-Correction Hurts: 32% of Drafts Are Already Correct</h2>
 <p class="body-copy">409개 초안 중 131개는 손댈 곳이 없었습니다. 아래 녹음에서는 ‘주기적인 백업으로’가 맞습니다. 초안만 본 Qwen은 뜻이 비슷한 표현으로 다시 썼고, 말한 그대로의 전사를 평가하는 채점기에서는 이 수정이 오류가 됐습니다.</p>
 <figure class="figure"><div class="fighead"><h3>같은 녹음, 세 가지 출력</h3><a class="note" href="./index.html#examples">원음 듣기 ↗</a></div>
-<div id="diff-controls" class="controls" role="group" aria-label="전사 비교"><button aria-pressed="true">Copy Draft</button><button aria-pressed="false">Qwen 텍스트 교정</button><button aria-pressed="false">Team 03 Final</button></div>
+<div id="diff-controls" class="controls" role="group" aria-label="전사 비교"><button aria-pressed="true">Copy Draft</button><button aria-pressed="false">Qwen 텍스트 교정</button><button aria-pressed="false">Team 03 · 음향 기반 선택적 교정</button></div>
 <p id="sample" class="sample" aria-live="polite"></p><p id="sample-note" class="note"></p>
 <figcaption>공개 Eval 발화 e245e5eed59e0ba5fc1a · 실제 예측의 같은 구간을 발췌했습니다.</figcaption></figure></div></section>
 
@@ -91,17 +108,17 @@ pre{background:#f9fafb;border:1px solid var(--line);padding:18px;white-space:pre
 <p>음성 속도를 조금 바꿔도 같은 글자로 인식하는지 살핍니다. SenseVoice의 프레임 엔트로피가 높거나 상위 두 토큰의 점수 차이가 작으면 다른 전사를 확인합니다. 인접한 문자들을 함께 고칠 때에는 그 조합이 실제 원음 인식 결과 하나에 있어야 합니다.</p>
 <figure class="figure" id="gate-walkthrough"><div class="fighead"><h3>12개 어절 중 어디를 고쳤을까?</h3><button id="scan">▶ 단계별 게이트 보기</button></div><div id="words" class="words" aria-label="초안과 교정 어절"></div><p id="readout" class="readout" role="status"></p>
 <figcaption>Public Eval d3643996eebfcfc15a6c · 실제 초안과 최종 전사를 기준 전사의 12개 어절에 맞춰 정렬했습니다. 띄어쓰기는 채점에서 제외합니다. 스캔 순서와 H=0.08은 동작 설명용 예시입니다.</figcaption></figure></div>
-<figure class="wide figure" id="pipeline"><div class="fighead"><h3>입력에서 최종 전사까지</h3><button id="play">▶ 흐름 재생</button></div><svg id="arch" class="arch" role="group" aria-label="선택적 교정의 네 단계"></svg>
-<div class="prose description" aria-live="polite"><h3 id="stage-name"></h3><p id="stage-text"></p><p id="stage-evidence" class="note"></p></div></figure></section>
+<figure class="wide figure" id="pipeline"><div class="fighead"><div><small>Selective acoustic correction</small><h3>음향 기반 전사 교정 모델</h3></div><button id="play">▶ 흐름 재생</button></div><svg id="arch" class="arch" role="group" aria-label="음성 인식 후보, 기준 전사, 원음 대조와 선택기의 연결 구조. 각 모듈을 선택하면 설명을 볼 수 있습니다."></svg>
+<div class="prose description" aria-live="polite"><h3 id="stage-name"></h3><p id="stage-text"></p></div></figure></section>
 
 <section id="results"><div class="prose"><p class="label">재현과 검증</p><h2>다시 학습하고, 후보를 고정한 뒤 채점했다</h2>
 <ol class="protocol"><li>다른 모델로 표기를 바꾼 과거 ROVER 캐시를 찾아 원본 음성 모델의 출력으로 교체했습니다.</li><li>Train 472발화를 화자별 5개 폴드로 나눠 선택기를 재학습했습니다. 교차예측에서 <strong>184오류·정상 문자 훼손 10자</strong>를 재현했습니다.</li><li>최종 구성을 동결한 뒤 Public Eval에서 한 번 공식 채점했습니다. Private Test 1,750발화는 후보 선택에서 제외하고 이후 별도로 평가했습니다.</li></ol></div>
 <figure class="wide figure"><div class="fighead"><h3>Public Eval · 409발화, 정답 18,043자</h3></div><div class="tabs" role="tablist" aria-label="정량 비교"><button role="tab" id="evolution" aria-selected="true" aria-controls="plot">단계별 진화</button><button role="tab" id="board" aria-selected="false" tabindex="-1" aria-controls="plot">리더보드 비교</button><button role="tab" id="open" aria-selected="false" tabindex="-1" aria-controls="plot">단독 모델 대비</button></div><div id="plot" role="tabpanel" aria-labelledby="evolution"><p id="scale" class="note"></p><div class="chart" id="chart"></div></div>
 <details><summary>정량 비교표 · 오류 수와 정상 문자 훼손률</summary><table><thead><tr><th>시스템</th><th>오류 수</th><th>Micro CER</th><th>훼손률</th></tr></thead><tbody id="scores"></tbody></table></details>
-<figcaption>최종 후보는 맞던 16,684자 중 20자를 훼손했고, 이전 불확실성 게이트는 33자를 훼손했습니다. Hellcat의 훼손률은 0.0599%였습니다.</figcaption></figure>
+<figcaption>최종 후보는 맞던 16,684자 중 20자를 훼손했고, 이전 불확실성 게이트는 33자를 훼손했습니다. Hellcat (@p030610)의 훼손률은 0.0599%였습니다.</figcaption></figure>
 <figure class="prose figure" id="rigor"><h3>같은 20화자에서 비교한 CER 차이</h3><p class="note">점은 최종 후보 CER에서 비교 대상 CER를 뺀 값이고 선은 95% 신뢰구간입니다. 공통 축은 −0.40 ~ +0.05%p이며 세로 점선은 0입니다.</p><div id="forest"></div>
 <figcaption>화자 단위 쌍체 부트스트랩 1,000회, seed 42. p값은 다중비교 보정 전이며 이전 연구에서도 사용한 Public Eval의 탐색적 비교입니다.</figcaption></figure>
-<div class="prose body-copy"><h3>별도 평가 · Private Test</h3><p>최종 후보는 1,750발화에서 <strong>795오류(CER 1.0692%)</strong>, 정상 문자 훼손률 0.1470%였습니다. 공개 비교표에 표시된 13개 시스템 중 가장 낮은 CER이며, Hellcat의 이 분할 측정값은 없습니다.</p><div class="links"><a href="./index.html?split=test#baselines">Private Test 전체 표 ↗</a><a href="./index.html?split=eval#baselines">Public Eval 전체 표 ↗</a></div></div></section>
+<div class="prose body-copy"><h3>별도 평가 · Private Test</h3><p>최종 후보는 1,750발화에서 <strong>795오류(CER 1.0692%)</strong>, 정상 문자 훼손률 0.1470%였습니다. 공개 비교표에 표시된 13개 시스템 중 가장 낮은 CER이며, Hellcat (@p030610)의 이 분할 측정값은 없습니다.</p><div class="links"><a href="./index.html?split=test#baselines">Private Test 전체 표 ↗</a><a href="./index.html?split=eval#baselines">Public Eval 전체 표 ↗</a></div></div></section>
 
 <section id="bibtex"><div class="prose"><div class="fighead"><h2>Citation</h2><button id="copy">Copy</button></div><pre id="bib">@misc{team03TrustYourEars2026,
   author = {{Team 03} and 박재현 and 이재왕},
@@ -166,58 +183,138 @@ function runScan(){
 $('scan').onclick=runScan;
 $('readout').textContent='실제 초안의 12개 어절을 순서대로 살펴봅니다.';
 
-const stages=[
-  ['INPUT','음성 + 초안','16 kHz 원음과 실제 ASR 초안을 입력합니다.','입력 초안 2,123오류 · 완전 정답 131/409발화'],
-  ['01 · CONSENSUS','다중 속도 합의','SenseVoiceSmall의 1.0배와 0.95배 등 여러 속도의 출력을 정렬하고 Fun-ASR의 독립 전사와 대조합니다.','Public Eval · 속도 불일치 게이트 + Fun 184오류 · Fun-ASR 409/409발화 생성'],
-  ['02 · GATE','불확실성 게이트','엔트로피와 상위 두 토큰의 점수 차이로 어느 구간에서 외부 후보를 검토할지 정합니다. 확실한 구간은 Direct Pass 경로로 보내 원래 전사를 보존합니다.','Public Eval · 프레임 게이트 + Fun 166오류'],
-  ['03 · VERIFY','원음 대조','짧은 불일치에 Qwen3-ASR의 원음 조건부 로그우도를 비교합니다. 인접한 문자 교체는 그 조합이 실제 ASR 출력 하나에서 관측된 경우에만 허용합니다.','검증 단위 · 짧은 수정과 인접 문자 조합'],
-  ['04 · RETRAIN','재학습·동결','학습 전에 ROVER 캐시의 표기 변환을 제거하고 원본 전사로 다시 학습했습니다. 이 단계는 배포 전 절차입니다.','Train 472발화 · 화자 분리 5-fold 교차예측 184오류 · 훼손 10자'],
-  ['OUTPUT','146오류','고정한 최종 선택기의 전체 전사를 공식 채점기로 평가했습니다.','Public Eval · Micro CER 0.8092% · 정상 문자 훼손률 0.1199%']
-];
-let flowTimer,stage=0;
-const mobile=matchMedia('(max-width:680px)');
-function selectStage(i){
-  stage=i;
-  $('arch').querySelectorAll('.node').forEach((n,j)=>n.setAttribute('aria-pressed',String(j===i)));
-  $('arch').querySelectorAll('path').forEach(p=>p.setAttribute('class',Number(p.dataset.from)===i?'route-active':'edge'));
-  $('stage-name').textContent=stages[i][1];$('stage-text').textContent=stages[i][2];$('stage-evidence').textContent=stages[i][3];
+const modules = {
+  audio: ['원음', '같은 발화의 원음을 여러 속도로 인식합니다. 두 전사가 한 곳에서만 다르면 Qwen3-ASR도 같은 원음을 듣고 두 표현을 비교합니다.'],
+  draft: ['ASR 초안', '그림 속 초안은 “대량으로 생성되는 올리브유”입니다. 입력 초안과 최종 전사는 같은 공개 발화에서 발췌했습니다.'],
+  acoustic: ['다중 속도 음성 인식', 'SenseVoiceSmall의 다섯 속도와 Fun-ASR의 세 속도에서 전사를 얻습니다. 같은 모델의 속도별 결과는 서로 다른 모델의 표로 세지 않습니다.'],
+  base: ['기준 전사', 'SenseVoice와 ROVER로 얻은 기준 전사에서 시작합니다. 기준 전사와 여러 음성 인식 결과를 문자 및 삽입 위치에 맞춰 정렬해 짧은 수정 후보를 만듭니다.'],
+  verify: ['불일치 구간의 원음 대조', '두 전사가 한 곳에서만 다를 때 Qwen3-ASR로 양쪽 전사의 음성 조건부 로그우도를 구합니다. 로그우도의 합과 평균이 함께 지지하는 수정에 우선권을 줍니다.'],
+  gate: ['문자 단위 선택기', '로지스틱 회귀 점수가 0.72 이상이고 두 음향 모델 계열 이상의 지지와 합의 조건이 충족되면 수정을 채택합니다. 이어진 수정 전체도 실제 음성 인식 결과 하나에서 관측되어야 합니다. 나머지는 기준 전사를 유지합니다.'],
+  output: ['최종 교정 전사', '이 발화에서 최종 출력은 “대량으로 생산되는 올리브유”였습니다. 강조한 한 글자는 실제 입력 초안과 최종 출력의 차이입니다.'],
+  train: ['선택기 학습', 'Train 472발화를 화자별 다섯 폴드로 나눠 선택기를 학습·검증했습니다. 추론에는 학습을 마친 뒤 고정한 선택기를 사용합니다.']
+};
+// Peak envelope of Public Eval 601a22f6ff80b3227f4e, computed over equal time bins.
+const waveformPeaks = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.3, 1.7, 7.7, 5.7, 8.8, 11.1, 16.0, 10.7, 1.3, 0.2, 0.1, 0.0, 2.0, 5.3, 13.5, 5.8, 5.7, 6.8, 6.9, 1.7, 2.4, 2.2, 3.8, 3.4, 1.7, 3.5, 4.9, 4.0, 2.7, 4.9, 2.8, 8.4, 10.0, 4.4, 0.5, 1.4, 3.5, 2.9, 5.4, 5.6, 10.8, 3.2, 2.1, 2.7, 4.3, 2.4, 2.2, 7.5, 2.0];
+const inferenceOrder = ['audio','draft','acoustic','base','verify','gate','output'];
+const compactArch = matchMedia('(max-width:740px)');
+const architectureLayouts = {
+  wide: {
+    size:'0 0 960 354',
+    boxes:{audio:[18,70,142,88],draft:[18,187,142,72],acoustic:[207,73,172,103],base:[458,177,172,87],verify:[458,37,172,84],gate:[716,106,215,104],output:[716,257,215,77],train:[206,287,237,47]},
+    routes:[
+      ['audio','acoustic','M160 112H206'],['audio','verify','M125 70V18H544V36'],
+      ['acoustic','base','M379 134H405Q415 134 415 144V202Q415 211 425 211H457'],
+      ['acoustic','verify','M379 106H408Q418 106 418 96V89Q418 79 428 79H457'],
+      ['draft','base','M160 232H457'],['verify','gate','M630 79H661Q673 79 673 91V123Q673 133 685 133H715'],
+      ['base','gate','M630 219H662Q674 219 674 207V182Q674 171 685 171H715'],
+      ['train','gate','M443 311H681Q695 311 695 297V205Q695 195 706 195H715'],
+      ['gate','output','M823 210V256']
+    ]
+  },
+  compact: {
+    size:'0 0 360 578',
+    boxes:{audio:[10,23,148,85],draft:[200,23,150,85],acoustic:[10,154,148,104],base:[200,171,150,87],verify:[10,308,148,84],gate:[192,318,158,100],output:[192,484,158,78],train:[10,487,151,66]},
+    routes:[
+      ['audio','acoustic','M82 108V153'],['audio','verify','M20 108H3V349H9'],
+      ['draft','base','M274 108V170'],['acoustic','base','M158 213H199'],
+      ['acoustic','verify','M82 258V307'],['base','gate','M273 258V317'],
+      ['verify','gate','M158 349H191'],['train','gate','M85 487V406H191'],
+      ['gate','output','M273 418V483']
+    ]
+  }
+};
+let flowTimer, currentModule='audio';
+function selectModule(key){
+  currentModule=key;
+  for(const node of $('arch').querySelectorAll('.arch-node'))node.setAttribute('aria-pressed',String(node.dataset.key===key));
+  for(const edge of $('arch').querySelectorAll('.arch-edge'))edge.classList.toggle('selected',edge.dataset.to===key);
+  $('stage-name').textContent=modules[key][0];
+  $('stage-text').textContent=modules[key][1];
 }
 function drawArch(){
-  const small=mobile.matches, w=small?142:140,h=57;
-  const points=small?[[1,18],[191,18],[191,107],[1,107],[1,196],[191,196]]:[[1,64],[163,64],[325,64],[487,91],[649,91],[811,64]];
-  const arch=$('arch');arch.replaceChildren();arch.setAttribute('viewBox',small?'0 0 358 258':'0 0 955 153');
-  function link(i,d){const line=svg('path',{d,class:'edge'});line.dataset.from=i;arch.append(line);}
-  for(let i=0;i<points.length-1;i++){
-    const [x,y]=points[i],[nx,ny]=points[i+1];
-    link(i,'M'+(x+w/2)+' '+(y+h/2)+' L'+(nx+w/2)+' '+(ny+h/2));
+  const compact=compactArch.matches;
+  const {size,boxes,routes}=architectureLayouts[compact?'compact':'wide'];
+  const arch=$('arch');
+  arch.replaceChildren();
+  arch.setAttribute('viewBox',size);
+  const defs=svg('defs',{});
+  arch.append(defs);
+  for(const [id,color] of Object.entries({audio:'#4e7d6e',draft:'#9b7354',base:'#9b7354',acoustic:'#4e7d6e',verify:'#4e7d6e',train:'#79828b',gate:'#334f6b'})){
+    const marker=svg('marker',{id:'arrow-'+id,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:6,markerHeight:6,orient:'auto'});
+    marker.append(svg('path',{d:'M0 1L7 4L0 7Z',fill:color}));defs.append(marker);
+    for(const [from,to,d] of routes.filter(route=>route[0]===id)){
+      arch.append(svg('path',{d,class:'arch-edge','data-to':to,stroke:color,'marker-end':'url(#arrow-'+from+')','stroke-dasharray':from==='train'?'4 4':'none'}));
+    }
   }
-  link(2,small?'M262 135H346V224H262':'M395 92V34H881V92');
-  arch.append(svg('text',{x:small?185:620,y:small?99:24,class:'branch'},'Direct Pass'));
-  stages.forEach(([num,name],i)=>{
-    const [x,y]=points[i];const node=svg('g',{class:'node',role:'button',tabindex:'0',transform:'translate('+x+' '+y+')','aria-label':num+' '+name,'aria-controls':'stage-text'});
-    node.append(svg('rect',{x:0,y:0,width:w,height:h,rx:3}),svg('text',{x:w/2,y:20,class:'number'},num),svg('text',{x:w/2,y:42},name));
-    function activate(){clearTimeout(flowTimer);selectStage(i);}
-    node.onclick=activate;node.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();activate();}};
+  for(const [key,[x,y,w,h]] of Object.entries(boxes)){
+    const node=svg('g',{class:'arch-node '+key,transform:'translate('+x+' '+y+')',role:'button',tabindex:0,'data-key':key,'aria-label':modules[key][0],'aria-controls':'stage-text'});
     arch.append(node);
-  });selectStage(stage);
+    const rect=(x,y,width,height,cls)=>node.append(svg('rect',{x,y,width,height,class:cls}));
+    const line=(x1,y1,x2,y2,cls)=>node.append(svg('line',{x1,y1,x2,y2,class:cls}));
+    const label=(x,y,cls,s)=>node.append(svg('text',{x,y,class:cls},s));
+    if(key==='acoustic'){
+      for(const shift of [7,3.5])rect(shift,-shift,w,h,'sheet');
+    }
+    rect(0,0,w,h,'panel');
+    const tags={audio:'WAVEFORM',draft:'DRAFT',acoustic:'ASR ENSEMBLE',base:'BASE TRANSCRIPT',verify:'ACOUSTIC RESCORING',gate:'EDIT SELECTOR',output:'TRANSCRIPT',train:'OFFLINE'};
+    label(10,16,'arch-tag',tags[key]);
+    if(key==='audio'){
+      label(10,37,'arch-name','원음');label(59,36,'arch-small','16 kHz');
+      const cy=58;
+      line(10,cy,w-10,cy,'signal');
+      waveformPeaks.forEach((peak,i)=>{const px=10+i*(w-20)/(waveformPeaks.length-1);line(px,cy-peak,px,cy+peak,'signal');});
+    }else if(key==='draft'||key==='output'){
+      label(10,37,'arch-name',key==='draft'?'인식 초안':'교정 전사');
+      const word=svg('text',{x:10,y:60,class:'arch-excerpt'});
+      for(const [s,cls] of [['… 생',''],[key==='draft'?'성':'산','changed'],['되는 …','']])word.append(svg('tspan',{class:cls},s));
+      node.append(word);
+    }else if(key==='acoustic'){
+      label(10,42,'arch-name','음성 후보 생성');
+      line(10,51,w-10,51,'rule');label(10,71,'arch-detail','SenseVoiceSmall × 5');
+      label(10,91,'arch-detail','Fun-ASR × 3');
+    }else if(key==='base'){
+      label(10,42,'arch-name','기준 전사 정렬');label(10,67,'arch-detail','SenseVoice + ROVER');
+    }else if(key==='verify'){
+      label(10,42,'arch-name','Qwen3-ASR');label(10,66,'arch-detail','두 전사의 원음 점수');
+    }else if(key==='gate'){
+      label(10,42,'arch-name','문자 단위 선택기');label(10,64,'arch-detail','로지스틱 회귀');
+      line(10,73,w-10,73,'rule');label(10,91,'arch-detail','기준 유지 / 수정 채택');
+    }else{
+      label(10,compact?37:35,'arch-detail',compact?'선택기 학습 · 동결':'선택기 학습 · Train 472 · 화자 5-fold');
+      if(compact)label(10,56,'arch-small','Train 472 · 화자 5-fold');
+    }
+    function activate(){clearTimeout(flowTimer);selectModule(key);}
+    node.onclick=activate;
+    node.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();activate();}};
+  }
+  selectModule(currentModule);
 }
-drawArch();mobile.addEventListener('change',drawArch);
+drawArch();
+compactArch.addEventListener('change',drawArch);
 $('play').onclick=()=>{
   clearTimeout(flowTimer);
-  function advance(i){selectStage(i);if(i+1<stages.length)flowTimer=setTimeout(()=>advance(i+1),1000);}
+  function advance(i){
+    selectModule(inferenceOrder[i]);
+    if(i+1<inferenceOrder.length)flowTimer=setTimeout(()=>advance(i+1),1500);
+  }
   advance(0);
 };
 
 const systems={
-  final:['Team 03 Final · 미등록',146,.8092,.1199],hellcat:['Hellcat · 등록 1위',161,.8923,.0599],
+  final:['Team 03 · 음향 기반 선택적 교정',146,.8092,.1199],hellcat:['Hellcat · @p030610 · 등록 1위',161,.8923,.0599],
   gate:['이전 불확실성 게이트',166,.9200,.1978],rover:['ROVER · 구간 재전사',181,1.0032,.2038],
   prior:['Team 03 기존 제출',231,1.2803,.3237],sense:['SenseVoiceSmall CTC',289,1.6017,.5994],
   nemo:['Nemotron 3.5 Streaming 0.6B',971,5.3816,3.0029],q17:['Qwen3-ASR-1.7B · 4-bit',985,5.4592,1.8161],
   q06:['Qwen3-ASR-0.6B · 4-bit',1492,8.2691,4.3275],omni:['Qwen2.5-Omni-3B',2516,13.9445,2.4814]
 };
-for(const [key,[name,errors,cer,harm]] of Object.entries(systems)){
+function systemName(tag,key){
+  const label=el(tag,systems[key][0]);
+  if(['final','prior','hellcat'].includes(key))label.className='team-name';
+  return label;
+}
+for(const [key,[,errors,cer,harm]] of Object.entries(systems)){
   const row=$('scores').insertRow();if(key==='final')row.className='best';
-  const th=el('th',name);th.scope='row';row.append(th);
+  const th=systemName('th',key);th.scope='row';row.append(th);
   for(const v of [errors.toLocaleString('ko-KR'),cer.toFixed(4)+'%',harm.toFixed(4)+'%'])row.insertCell().textContent=v;
 }
 const comparisons={
@@ -231,10 +328,10 @@ function chart(id){
   tabs.forEach(t=>{t.setAttribute('aria-selected',String(t.id===id));t.tabIndex=t.id===id?0:-1;});$('plot').setAttribute('aria-labelledby',id);
   $('scale').textContent=(errors?'문자 오류 수 ↓ · 0–250개':'Micro CER ↓ · 0–'+max+'%')+(id==='open'?' · 최종 결합 시스템과 음성 단독 모델 비교':'');
   $('chart').replaceChildren(...keys.map(key=>{
-    const [name,count,cer]=systems[key],v=errors?count:cer;
+    const [,count,cer]=systems[key],v=errors?count:cer;
     const row=el('div',undefined,'bar-row'+(key==='final'?' best':''));
     const rail=el('span',undefined,'rail'),bar=el('span',undefined,'bar');rail.setAttribute('aria-hidden','true');rail.append(bar);
-    row.append(el('span',name),rail,el('span',errors?count+'개':cer.toFixed(id==='open'?2:4)+'%','value'));
+    row.append(systemName('span',key),rail,el('span',errors?count+'개':cer.toFixed(id==='open'?2:4)+'%','value'));
     requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=(v/max*100)+'%'));
     return row;
   }));

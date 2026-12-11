@@ -3,13 +3,13 @@
   const $ = id => document.getElementById(id);
   const english = {
     sweepTitleeval:"Public Eval · System comparison",
-    sweepEvalScope:"409 utterances and 18,043 reference characters. In the December 11 comparison, Team 03 Final had 146 errors and Hellcat, the registered leader at the time, had 161. Final is an unregistered candidate. Current registered scores appear below.",
+    sweepEvalScope:"409 utterances and 18,043 reference characters. In the December 11 comparison, Team 03’s audio-grounded selective correction had 146 errors and Hellcat (@p030610), the registered leader at the time, had 161. The 146-error result is an organizer measurement. GitHub-registered participant scores appear below.",
     measuredRank:"Comparison rank",
     charErrors:"Character errors",
     cleanHarmPct:"Clean character harm ↓",
-    unregistered:"Unregistered candidate",
+    teamMethod:"Team 03 · Audio-Grounded Selective Correction",
     sweepTitletest:"Private Test · System comparison",
-    sweepTestScope:"1,750 utterances and 74,358 reference characters. The 13 systems shown here were scored on the same private audio. Hellcat has no Private Test measurement and is unranked.",
+    sweepTestScope:"1,750 utterances and 74,358 reference characters. The 13 systems shown here were scored on the same private audio. Hellcat (@p030610) has no Private Test measurement and is unranked.",
     registeredTitle:"Public Eval · Registered results and baselines",
     modernTitle:"Open models on Public Eval",
     modernIntro:"All rows use the same 409 utterances and scoring rules. The audio-only rows compare ASR models. Team 03 also uses the supplied draft and a selector fitted on Train.",
@@ -282,7 +282,7 @@ loading:'공개 평가 데이터를 불러오는 중입니다…',ready:'공개 
     if(!baselines)return;
     $('benchmarkRows').replaceChildren();$('sourceRows').replaceChildren();$('benchmarkStatus').textContent=t(split==='test'?'benchmarkTestCaption':'benchmarkCaption');
     for(const entry of TYELeaderboard.rank([...baselines.entries,...(window.TYECommunity?.entries()||[])],split,lastResult)){const m=entry.metrics;
-      const row=document.createElement('tr');cell(row,entry.rank,true);cell(row,entry.local?t(resultKind==='demo'?'demoName':'localName'):entry.baseline);cell(row,percent(m.micro_cer),true);cell(row,Number(m.cer_improvement_pp).toFixed(2)+(language==='en'?' pp':'%p'),true);cell(row,percent(m.harmful_edit_rate),true);if(entry.local)row.className='my-result';if(entry.shared)row.className='shared-result';$('benchmarkRows').append(row);
+      const row=document.createElement('tr');cell(row,entry.rank,true);const nameCell=cell(row,entry.local?t(resultKind==='demo'?'demoName':'localName'):entry.baseline);if(entry.shared){row.dataset.team=entry.team;nameCell.classList.add('registered-name');}cell(row,percent(m.micro_cer),true);cell(row,Number(m.cer_improvement_pp).toFixed(2)+(language==='en'?' pp':'%p'),true);cell(row,percent(m.harmful_edit_rate),true);if(entry.local)row.className='my-result';if(entry.shared)row.className='shared-result';$('benchmarkRows').append(row);
       if(!entry.local)for(const [source,value]of Object.entries(m.sources||{}))rowFor($('sourceRows'),[entry.baseline,source,value.utterances,percent(value.draft_cer),percent(value.cer)]);
     }
   }

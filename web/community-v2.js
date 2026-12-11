@@ -37,7 +37,7 @@
     $('sharedHistoryRows').replaceChildren();
     for(const item of (board?.history||[]).slice(-50).reverse()){
       const tr=document.createElement('tr');link(cell(tr,''),'#'+item.issue,`https://github.com/jhparktime/TURST-YOUR-EARS/issues/${item.issue}`);
-      cell(tr,date(item.submitted_at));cell(tr,(item.team||'—')+' · @'+item.github_login);if(item.code_url)link(cell(tr,''),item.method,item.code_url);else cell(tr,item.method||'—');cell(tr,t(item.status)+(item.reason?' · '+item.reason:''));cell(tr,item.metrics?item.metrics.micro_cer.toFixed(4)+'%':'—');$('sharedHistoryRows').append(tr)
+      cell(tr,date(item.submitted_at));tr.dataset.team=item.team||'';cell(tr,(item.team||'—')+' · @'+item.github_login).classList.add('registered-name');if(item.code_url)link(cell(tr,''),item.method,item.code_url);else cell(tr,item.method||'—');cell(tr,t(item.status)+(item.reason?' · '+item.reason:''));cell(tr,item.metrics?item.metrics.micro_cer.toFixed(4)+'%':'—');$('sharedHistoryRows').append(tr)
     }
     $('prepareShared').disabled=!file;
     $('sharedPackageHint').textContent=file?'':t('csvAgain');
@@ -65,7 +65,7 @@
   $('refreshShared').onclick=refresh;
   document.addEventListener('tye:render',render);
   window.TYECommunity={
-    entries(){return (board?.entries||[]).map(row=>({baseline:row.team+' · @'+row.github_login+' / '+row.method,split:'eval',metrics:row.metrics,shared:true,issue:row.issue}))},
+    entries(){return (board?.entries||[]).map(row=>({team:row.team,baseline:row.team+' · @'+row.github_login+' / '+row.method,split:'eval',metrics:row.metrics,shared:true,issue:row.issue}))},
     reset(){file=null;invalidate();render()},
     record(metrics,context){
       file=context.file;invalidate();

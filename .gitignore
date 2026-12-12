@@ -11,3 +11,6 @@ private-data/
 
 # Generated participant notebook outputs
 starter-output/
+
+# API correction runs
+runs/

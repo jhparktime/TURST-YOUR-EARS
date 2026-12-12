@@ -23,6 +23,7 @@
     modernNote:"The comparison uses the public evaluation split. Model pretraining overlap with Zeroth Korean is unknown.",
     modernAudio:"Audio",
     modernBoth:"Audio + draft",
+    modernDraft:"Draft",
     modernTeam:"Team 03 \u00b7 SenseVoice + logistic selector",
     modernJump:"Compare open ASR models on Public Eval",
     ruleInputs:"Inputs: audio-only, draft-only and audio+draft methods may all enter. Disclose the inputs used with your result.",

@@ -31,6 +31,7 @@
     testOption:"Private Test · 1,750 utterances",
     benchmarkTestCaption:"Organizer baseline measurements on Private Test · lower CER is better · CER and harmful edits are percentages",
     presentationNav:"Method & Results",
+    finalNav:"Final Presentation",
     leaderboardNav:"Leaderboard",
     datasetNav:"Dataset",
     evaluationNav:"Evaluation",

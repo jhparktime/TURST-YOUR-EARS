@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Trust Your Ears 최종 발표: 한국어 음성과 실제 ASR 초안을 받아 틀린 곳만 고치는 전사 교정 챌린지와 Team 03의 방법">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg"><title>Trust Your Ears Final Presentation</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fff;--ink:#1c2024;--text:#454a52;--muted:#5f6370;--line:#e8e8ec;
+  --panel:#f0f2f5;--panel-2:#e2e6ec;--sky-1:#bcd0e6;--sky-2:#e2ebf5;
+  --blue:#2148c0;--blue-tint:#e8eefb;--red:#c8372d;--red-tint:#fbeceb;--green:#1f7a4d;--green-tint:#e7f4ec;
+  --sans:"InterVariable","Inter","Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+  --wrap:1440px;--gutter:clamp(20px,3.3vw,48px);--head:64px;
+  --r:10px;--shadow:0 1px 2px rgba(70,64,56,.06),0 12px 28px -14px rgba(90,84,76,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:500 clamp(17px,1.25vw,20px)/1.6 var(--sans);font-feature-settings:"tnum";letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure,table{margin:0}
+ol,ul{padding:0;list-style:none}
+h1,h2,h3{color:var(--ink);font-weight:600;letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(40px,4.6vw,72px);font-weight:650;line-height:1.1}
+h2{font-size:clamp(32px,3.4vw,54px)}
+h3{font-size:clamp(18px,1.45vw,23px);letter-spacing:-.02em}
+a{color:inherit}
+strong{color:var(--ink);font-weight:700}
+.n{white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;z-index:20}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;height:var(--head);z-index:10;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.bar{max-width:var(--wrap);height:100%;margin:auto;padding:0 var(--gutter);display:flex;align-items:center;gap:24px}
+.mark{font:500 19px/1 var(--serif);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap}
+.bar nav{display:flex;gap:2px;flex:1;min-width:0;justify-content:center}
+.bar nav a{font-size:16px;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:color .15s,background .15s}
+.bar nav a:hover{color:var(--ink);background:var(--panel)}
+.bar nav a[aria-current=true]{color:var(--ink);font-weight:600;background:var(--panel)}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font:500 16px var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer;white-space:nowrap;transition:transform .2s cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.pill:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(13,15,18,.6)}
+.pill:active{transform:translateY(1px);box-shadow:none}
+.pill.ghost{background:transparent;color:var(--ink);border-color:#c9ced5}
+.pill.ghost:hover{border-color:var(--ink)}
+.pill.sm{min-height:38px;padding:0 16px;font-size:14px}
+.more{display:inline-flex;gap:6px;align-items:center;font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s}
+.more:hover{background-size:100% 1px}
+
+/* sections */
+main>section{min-height:100vh;padding:calc(var(--head) + clamp(20px,3.5vh,40px)) 0 clamp(20px,3.5vh,40px);display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.wrap{width:100%;max-width:var(--wrap);margin:auto;padding:0 var(--gutter)}
+.kicker{font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-bottom:14px}
+.kicker b{color:var(--blue);font-weight:700;margin-right:8px}
+.lede{font-size:clamp(18px,1.4vw,22px);line-height:1.6;margin-top:18px;max-width:36em}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.row.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.panel{background:var(--panel);border-radius:var(--r);padding:clamp(18px,2vw,32px)}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:18px 22px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(70,64,56,.06),0 18px 36px -16px rgba(90,84,76,.28)}
+.tag{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:14px;font-weight:600;background:var(--panel);color:var(--text);white-space:nowrap}
+.chip.blue{background:var(--blue-tint);color:var(--blue)}.chip.red{background:var(--red-tint);color:var(--red)}.chip.green{background:var(--green-tint);color:var(--green)}
+ins,del{text-decoration:none;padding:0 1px;border-radius:3px}
+del{color:var(--red);background:var(--red-tint);text-decoration:line-through;text-decoration-thickness:1.5px}
+ins{color:var(--blue);background:var(--blue-tint)}
+mark.keep{background:var(--green-tint);color:var(--green);padding:0 3px;border-radius:4px}
+.line-k{display:grid;grid-template-columns:5em 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:clamp(16px,1.25vw,19px);color:var(--ink)}
+.line-k:first-of-type{border-top:0}
+.line-k>span:first-child{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.note{font-size:clamp(14px,1.05vw,16px);color:var(--muted);margin-top:12px;line-height:1.55}
+.stack{display:grid;gap:14px}
+
+/* hero */
+#top{flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(18px,3vh,32px);border-bottom:0;padding-bottom:24px}
+.hero-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.hero-head .meta{font-size:16px;color:var(--muted);margin-bottom:14px}
+.hero-head .side{max-width:500px}
+.hero-head .side p{font-size:clamp(17px,1.3vw,20px);margin-bottom:12px}
+.sky{position:relative;height:clamp(300px,47vh,500px);border-radius:var(--r);overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,#d5e3f2 0%,transparent 60%),linear-gradient(160deg,var(--sky-2) 0%,var(--sky-1) 100%)}
+.app{position:absolute;left:50%;top:9%;width:min(62%,820px);transform:translateX(-50%);background:#fff;border-radius:var(--r);box-shadow:0 2px 4px rgba(13,15,18,.06),0 40px 80px -30px rgba(30,55,95,.5);padding:16px 22px 18px;z-index:2}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#d9dde2}
+.wave{display:flex;align-items:center;gap:3px;height:46px;margin:12px 0 4px}
+.wave i{flex:1;background:#b8c6d8;border-radius:2px;min-height:2px}
+.wave i.hot{background:var(--blue)}
+.app-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ghost-type{position:absolute;left:clamp(18px,3vw,44px);bottom:clamp(8px,1.6vw,20px);font:700 clamp(40px,7vw,110px)/1 var(--sans);letter-spacing:-.05em;color:rgba(255,255,255,.92);z-index:1;pointer-events:none;white-space:nowrap}
+.logos{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap}
+.logos span{display:inline-flex;align-items:center;gap:8px;font-size:clamp(16px,1.3vw,20px);color:#5f6370;font-weight:700;letter-spacing:-.02em;transition:color .15s}
+.logos img{width:22px;height:22px;flex:none}
+.logos span:hover{color:var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rise-app{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+[data-enter]{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+[data-enter="2"]{animation-delay:.12s}[data-enter="3"]{animation-delay:.24s}
+.app{animation:rise-app .9s .2s cubic-bezier(.2,.7,.2,1) both}
+
+/* goal */
+.rq{display:grid;gap:10px;margin-top:24px}
+.rq li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:baseline;padding-top:12px;border-top:1px solid var(--line)}
+.rq b{font-size:15px;color:var(--blue)}
+.stat{display:flex;align-items:center;gap:18px}
+.big-num{flex:none;white-space:nowrap;font-size:clamp(44px,4.2vw,68px);font-weight:650;letter-spacing:-.04em;color:var(--ink);line-height:1}
+
+/* design */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vs h3{margin:8px 0 6px}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:clamp(15px,1.15vw,18px)}
+.facts li:first-child{border-top:0}
+.facts .n{color:var(--ink);font-weight:650;flex:none}
+.metric-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.metric-pair .card p{font-size:clamp(15px,1.1vw,17px);margin-top:4px}
+.metric-pair h3{margin-top:4px}
+.keyfacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* v1/v2 switch */
+.seg{display:inline-flex;background:var(--panel);border-radius:999px;padding:4px;gap:4px;margin-bottom:10px}
+.seg button{font:600 15px var(--sans);border:0;background:none;color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px;transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.vswitch .vv{animation:fadein .4s ease both}
+.vswitch .facts{margin-top:8px}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr 34px 1fr;grid-template-rows:auto auto;row-gap:22px;align-items:stretch}
+.pn{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-direction:column;gap:6px;opacity:.45;transform:translateY(4px);transition:opacity .4s,transform .4s,box-shadow .4s}
+.pn.on{opacity:1;transform:none}
+.pn.now{box-shadow:0 0 0 2px var(--blue),var(--shadow)}
+.pn b{color:var(--ink);font-size:clamp(17px,1.35vw,21px);line-height:1.3}
+.pn small{font-size:clamp(15px,1.15vw,17px);color:var(--muted);line-height:1.45}
+.pn .say{font-size:clamp(15px,1.15vw,18px);color:var(--ink);background:var(--panel);border-radius:6px;padding:6px 9px;margin-top:auto}
+.pn .say.ok{background:var(--green-tint)}
+.pn.score{grid-column:9;grid-row:1/3;justify-content:center}
+.pn.ref{grid-column:1;grid-row:2}
+.arr{position:relative;align-self:center;height:2px;background:#c5cdd8}
+.arr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #c5cdd8}
+.arr i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--blue);opacity:0}
+.arr.on{background:var(--blue)}.arr.on::after{border-left-color:var(--blue)}
+.arr.on i{animation:pulse 1s ease-out both}
+@keyframes pulse{from{left:0;opacity:1}to{left:calc(100% - 8px);opacity:0}}
+.arr.long{grid-column:2/9;grid-row:2}
+.arr.long span{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:14px;color:var(--muted);white-space:nowrap;background:var(--panel);padding:0 8px}
+.pipe-ctl{display:flex;justify-content:flex-end;margin-top:12px}
+.mpipe{grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;grid-template-rows:auto;margin-top:4px}
+.mpipe .pn{cursor:pointer}
+.mpipe mark{background:#fde68a;color:var(--ink);border-radius:3px;padding:0 2px}
+#method .pipe-ctl{margin-top:6px}
+
+/* related */
+.lanes{display:grid;gap:16px}
+.lane{display:grid;gap:6px}
+.lane>span{font-weight:700;color:var(--ink);font-size:clamp(15px,1.15vw,18px);line-height:1.35}
+.track{display:flex;flex-wrap:wrap;gap:8px}
+.node{background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:8px 12px;font-size:clamp(15px,1.1vw,17px);line-height:1.35;flex:1 1 120px;overflow-wrap:normal}
+.node b{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.gap-card{margin-top:16px;background:var(--ink);color:#fff;border-radius:var(--r);padding:18px 22px}
+.gap-card h3{color:#fff;font-size:18px;margin-bottom:10px}
+.gap-card ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:clamp(15px,1.1vw,17px);color:#d6dbe2}
+.gap-card li::before{content:"→ ";color:#8fb0ff}
+
+/* method */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+.step{counter-increment:s;padding:16px;font-size:clamp(15px,1.1vw,17px);line-height:1.45;display:flex;flex-direction:column;gap:6px}
+.step::before{content:"0" counter(s);font-size:14px;font-weight:700;color:var(--blue)}
+.step b{color:var(--ink);font-size:clamp(17px,1.3vw,20px);line-height:1.3}
+.principle{display:flex;gap:12px;align-items:center;margin:0 0 16px;color:var(--ink)}
+.evo{display:grid;gap:2px}
+.evo-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:center;margin-top:18px}
+.evo-wrap .note{margin:0}
+.evo-row{display:grid;grid-template-columns:320px 1fr 90px;gap:18px;align-items:center;padding:10px 0;font-size:clamp(15px,1.15vw,18px)}
+.rail{display:block;height:12px;background:var(--panel-2);border-radius:999px;overflow:hidden;position:relative}
+.fill{display:block;height:100%;background:#9fb2c9;border-radius:999px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.evo-lab small{display:block;font-size:.82em;line-height:1.3;font-weight:500;color:var(--muted)}
+.evo-row.best{color:var(--ink);font-weight:700}.evo-row.best .fill{background:var(--blue)}
+.val{text-align:right;color:var(--ink);white-space:nowrap}
+
+/* charts */
+.chart{display:grid;gap:3px;position:relative}
+.c-group{font-size:14px;font-weight:700;color:var(--muted);padding:8px 0 2px}
+.c-row{display:grid;grid-template-columns:minmax(200px,1.3fr) 2fr 68px;gap:12px;align-items:center;font-size:clamp(14px,1.1vw,17px);line-height:1.3;padding:2px 6px;border-radius:6px}
+.c-row .rail{background:none;height:12px;overflow:visible}
+.c-row .fill{position:absolute;inset:0 auto 0 0;background:#a9b9cc;min-width:6px}
+.c-row.draft .fill{background:#c9b49a}
+.c-row.audio .fill{background:#8fa8c4}
+.c-row.both .fill{background:#5a7bb3}
+.c-row.ours{font-weight:700;color:var(--ink);background:var(--blue-tint)}.c-row.ours .fill{background:var(--blue)}
+.c-row.over .fill{background:#c7ccd3}
+.c-row{grid-template-columns:var(--lab,210px) 1fr 74px}
+.c-row>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-axis{padding-top:4px}.c-axis .rail{height:18px;border-top:1px solid #c9ced5}
+.c-axis i{position:absolute;top:2px;transform:translateX(-50%);font:500 13px var(--sans);color:var(--muted);font-style:normal}
+.chart .c-row .rail{background:linear-gradient(90deg,#d7dce3 1px,transparent 1px) 0 0/25% 100%}
+#pilot{--lab:190px;--lab-m:120px}
+.c-row .fill.cut{-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.c-ref{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--red);pointer-events:none}
+.c-ref span{position:absolute;top:-4px;left:6px;font-size:13px;font-weight:700;color:var(--red);white-space:nowrap;background:var(--panel);padding:0 4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.side-stats{display:grid;gap:14px;margin-top:24px}
+.side-stats .card p{margin-top:4px;color:var(--ink)}
+
+/* ablation */
+.reasons{display:grid;gap:12px;margin-top:22px;counter-reset:r}
+.reasons li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.reasons li::before{content:counter(r);font-size:14px;font-weight:700;color:#fff;background:var(--ink);width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.reasons b{display:block;color:var(--ink);font-size:clamp(17px,1.3vw,20px);margin-bottom:2px}
+table.matrix{width:100%;border-collapse:collapse;font-size:clamp(15px,1.15vw,18px);margin-top:6px}
+.matrix th,.matrix td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.matrix thead th{font-size:13px;font-weight:700;color:var(--muted)}
+.matrix td.num{text-align:right;color:var(--ink);font-weight:650}
+.matrix tr.hl td{background:var(--blue-tint)}
+.ladder{display:flex;align-items:flex-end;gap:12px;height:150px;margin-top:8px;border-bottom:1px solid var(--line)}
+.ladder div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:14px;text-align:center;line-height:1.3}
+.ladder .col{width:64%;border-radius:6px 6px 0 0;background:#c9b49a;height:0;transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.ladder .lab{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ladder .val{text-align:center;font-weight:650}
+
+/* audio */
+.halluc{font-size:15px;color:var(--red);background:var(--red-tint);border-radius:6px;padding:6px 9px;line-height:1.5}
+
+/* feedback */
+.fb{width:100%;border-collapse:collapse;margin-top:24px}
+.fb th,.fb td{text-align:left;vertical-align:top;padding:14px 12px;border-top:1px solid var(--line);font-size:clamp(16px,1.25vw,19px)}
+.fb thead th{font-size:14px;font-weight:700;color:var(--muted);border-top:0;padding-bottom:6px}
+.fb td:first-child{width:36%;color:var(--ink);font-weight:650}
+.fb td:last-child{width:130px}
+.fb tr:hover td{background:#fafbfc}
+
+/* conclusion */
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.answers .card b{display:block;font-size:15px;color:var(--blue);margin-bottom:6px}
+.answers .card p{color:var(--ink)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:20px}
+.next li{font-size:clamp(15px,1.15vw,18px);padding-top:10px;border-top:1px solid var(--line)}
+.next li b{display:block;color:var(--ink)}
+.closing{font-size:clamp(19px,1.6vw,25px);line-height:1.5;color:var(--text);font-weight:600;margin-top:18px;max-width:28em}
+
+/* references + footer */
+#references{min-height:auto;align-items:flex-start}
+.refs{columns:2;column-gap:48px;margin-top:22px;counter-reset:ref}
+.refs li{break-inside:avoid;counter-increment:ref;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.refs li::before{content:counter(ref,decimal-leading-zero);font-size:13px;font-weight:700;color:var(--muted);padding-top:3px}
+.refs a{color:var(--ink);text-decoration:none;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s}
+.refs a:hover{background-size:100% 1px}
+.refs small{display:block;color:var(--muted);font-size:14px}
+footer{background:#0b0c0e;color:#9aa0a8;padding:clamp(48px,8vh,90px) 0 28px;overflow:hidden}
+.foot-word{font:500 min(7.4vw,128px)/.95 var(--serif);letter-spacing:.04em;color:#fff;text-transform:uppercase;text-align:center;white-space:nowrap}
+.foot-row{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:36px;font-size:14px}
+.foot-row span{display:flex;gap:18px;flex-wrap:wrap}
+.foot-row a{color:#c9ced5;text-decoration:none}.foot-row a:hover{color:#fff}
+
+/* projector sizes: larger text on wide screens */
+@media (min-width:1181px){
+  #method .lede,#pipeline .lede{font-size:clamp(18px,1.35vw,22px)}
+  .fb th,.fb td{padding:8px 12px}
+  .fb{margin-top:16px}
+  body{font-size:clamp(19px,1.45vw,24px)}
+  h2{font-size:clamp(36px,3.8vw,62px)}
+  .lede{font-size:clamp(20px,1.6vw,26px)}
+  .kicker{font-size:17px}
+  .tag,.c-group,.legend{font-size:clamp(15px,1.1vw,17px)}
+  .line-k,.facts li,.node,.step,.evo-row,.c-row,.matrix,.fb th,.fb td,.next li,.gap-card ul,.metric-pair .card p{font-size:clamp(17px,1.3vw,21px)}
+  .line-k>span:first-child,.node b{font-size:15px}
+  .step b,.reasons b,h3{font-size:clamp(19px,1.5vw,24px)}
+  .note{font-size:clamp(15px,1.15vw,18px)}
+  .chip{font-size:15px}
+  .c-row{grid-template-columns:var(--lab,240px) 1fr 80px}
+  .evo-row{grid-template-columns:380px 1fr 110px}
+}
+@media (min-width:1181px) and (max-height:820px){
+  main>section{padding-top:calc(var(--head) + 14px);padding-bottom:14px}
+  h2{font-size:clamp(32px,3.2vw,46px)}
+  .lede{font-size:19px;margin-top:12px}
+  .line-k,.facts li,.node,.step,.evo-row,.c-row,.matrix,.fb th,.fb td,.next li,.gap-card ul,.metric-pair .card p{font-size:17px}
+  .fb th,.fb td{padding:8px 12px}
+  .lanes{gap:10px}.gap-card{margin-top:10px;padding:14px 20px}
+  .evo-row{padding:6px 0}
+  .step{padding:12px 14px}
+  .pipe{row-gap:14px}.pn{padding:12px 14px}.matrix th,.matrix td{padding:5px 8px}.ladder{height:120px}
+  .fb th,.fb td{padding:6px 10px;font-size:16px;line-height:1.45}
+  .lede{line-height:1.5}.note{font-size:14px;line-height:1.45}.halluc{font-size:14px}
+  #audio .line-k{padding:5px 0}
+  .principle{margin-bottom:10px}
+  .c-row{padding:0 6px;line-height:1.25}.chart{gap:1px}#audio .stack{gap:10px}#audio .card{padding:12px 18px}
+  .step b,.reasons b,h3{font-size:19px}
+}
+@media (max-width:1180px){
+  .bar nav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .row,.row.flip{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .mpipe{grid-template-columns:repeat(3,1fr);gap:12px}.mpipe .arr{display:none}
+  .evo-wrap{grid-template-columns:1fr}
+  .hero-head{flex-wrap:wrap}
+}
+@media (max-width:700px){
+  .bar nav{display:none}
+  .pill.sm{min-height:44px}
+  main>section{min-height:auto}
+  .split2,.metric-pair,.answers,.next,.gap-card ul{grid-template-columns:1fr}
+  .lane{grid-template-columns:1fr;gap:8px}
+  .flow{grid-template-columns:1fr}
+  .mpipe,.pipe{grid-template-columns:1fr;gap:10px}.pipe .arr{display:none}.pn.score,.pn.ref{grid-column:auto;grid-row:auto}
+  .c-row{grid-template-columns:var(--lab-m,130px) 1fr 58px}
+  .evo-row{grid-template-columns:150px 1fr 60px}
+  .app{width:90%}
+  .refs{columns:1}
+  .fb thead{display:none}
+  .fb tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line)}
+  .fb td{border:0;width:auto!important;padding:10px 4px}
+  .fb td:nth-child(2){grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{header{position:static}main>section{min-height:auto;break-after:page}}
+</style></head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header id="head"><div class="bar">
+  <a class="mark" href="#top">Trust Your Ears</a>
+  <nav aria-label="발표 목차">
+    <a href="#goal" data-sec="goal">Goal</a><a href="#design" data-sec="design">Challenge</a><a href="#related" data-sec="related">Related Works</a><a href="#method" data-sec="method">Method</a><a href="#results" data-sec="results">Results</a><a href="#feedback" data-sec="feedback">Feedback</a><a href="#conclusion" data-sec="conclusion">Conclusion</a>
+  </nav>
+  <span class="count" id="count"></span>
+  <a class="pill sm" href="./index.html#baselines">리더보드</a>
+</div></header>
+
+<main id="main" tabindex="-1">
+<!-- HERO -->
+<section id="top" data-sec="top" data-num="00">
+  <div class="wrap hero-head">
+    <div data-enter>
+      <p class="meta">Speech Recognition Challenge 2026, Team 03 (박재현, 이재왕)</p>
+      <h1>음성인식 초안<br>어디까지 믿어야 할까요?</h1>
+    </div>
+    <div class="side" data-enter="2">
+      <p>음성과 ASR 초안을 받아 틀린 글자만 고치는 챌린지입니다.<br>Team 03은 가장 좋은 단일 ASR 모델보다 오류가 <strong class="n">38%</strong> 적습니다 (Private Test).</p>
+      <a class="more" href="./presentation.html">방법과 결과 자세히 보기 →</a>
+    </div>
+  </div>
+  <div class="wrap" data-enter="3">
+    <div class="sky" role="img" aria-label="음성과 초안을 비교해 한 단어만 고친 예시">
+      <div class="app">
+        <div class="app-top"><div class="dots"><i></i><i></i><i></i></div><span class="tag">Public Eval 601a22f6</span></div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="line-k"><span>초안</span><span>이곳에서 대량으로 <del>생성</del>되는 올리브유가 요리에 많이 쓰입니다</span></div>
+        <div class="line-k"><span>교정</span><span>이곳에서 대량으로 <ins>생산</ins>되는 올리브유가 요리에 많이 쓰입니다</span></div>
+        <div class="app-foot"><span class="chip blue">1글자 수정</span><span class="chip green">나머지 그대로</span></div>
+      </div>
+      <div class="ghost-type" aria-hidden="true">Trust Your Ears</div>
+    </div>
+  </div>
+  <div class="wrap logos" aria-label="비교한 ASR 모델과 교정 모델">
+    <span><img src="assets/logos/openai.svg" alt="" width="22" height="22">Whisper</span><span><img src="assets/logos/qwen.svg" alt="" width="22" height="22">Qwen3-ASR</span><span><img src="assets/logos/alibabacloud.svg" alt="" width="22" height="22">SenseVoice</span><span><img src="assets/logos/alibabacloud.svg" alt="" width="22" height="22">Fun-ASR</span><span><img src="assets/logos/nvidia.svg" alt="" width="22" height="22">Nemotron</span><span>Moonshine</span><span>Soniox</span><span><img src="assets/logos/claude.svg" alt="" width="22" height="22">Claude</span><span><img src="assets/logos/openai.svg" alt="" width="22" height="22">GPT</span><span><img src="assets/logos/googlegemini.svg" alt="" width="22" height="22">Gemini</span>
+  </div>
+</section>
+
+<!-- 01 GOAL -->
+<section id="goal" data-sec="goal" data-num="01">
+  <div class="wrap row">
+    <div>
+      <p class="kicker"><b>01</b>Goal</p>
+      <h2>ASR 초안은 틀린 곳만 고쳐야 합니다</h2>
+      <p class="lede">회의록과 자동 자막의 전사는 자연스러워 보여도 군데군데 틀립니다.<br>그래서 결국 녹음을 처음부터 다시 듣게 됩니다.</p>
+      <ol class="rq">
+        <li><b>RQ1</b><span>초안 텍스트만 보고 고치면 최신 LLM으로 어디까지 가능한가?</span></li>
+        <li><b>RQ2</b><span>음성을 함께 쓰면 텍스트로는 못 고치는 오류를, 맞는 부분을 바꾸지 않고 고칠 수 있는가?</span></li>
+      </ol>
+    </div>
+    <div class="panel stack">
+      <div class="stat"><span class="big-num">32%</span><span>고칠 곳이 없는 초안 (409개 중 131개)<br>모델은 어느 초안이 맞는지 모른 채 받습니다.</span></div>
+      <div class="card">
+        <span class="tag">LLM 3종이 그대로 둔 오류 (Qwen 초안)</span>
+        <div class="line-k" style="margin-top:6px"><span>초안</span><span>태미<del>의</del> 아들은 차를 몰고 여기저기 살펴보다가</span></div>
+        <div class="line-k"><span>음성</span><span>태미<ins>와</ins> 아들은 차를 몰고 여기저기 살펴보다가</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">이미 정답인 초안 (Qwen 초안)</span>
+        <div class="line-k" style="margin-top:6px"><span>초안</span><span>주기적인 <mark class="keep">백업으로</mark> 랜섬웨어 피해를</span></div>
+        <div class="line-k"><span>LLM 교정</span><span>주기적인 <del>백업으로</del> <ins>백업을 통해</ins> 랜섬웨어 피해를</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 CHALLENGE DESIGN -->
+<section id="design" data-sec="design" data-num="02-1">
+  <div class="wrap row flip">
+    <div class="panel">
+      <div class="card vswitch" id="vswitch">
+        <div class="seg" role="group" aria-label="데이터 버전 선택"><button type="button" data-v="v1" aria-pressed="true">v1 합성 치환 (폐기)</button><button type="button" data-v="v2" aria-pressed="false">v2 실제 ASR 초안</button></div>
+        <div class="line-k"><span>정답</span><span>야당 지지자들은 문 대표의 무능에 진절머리를 낼 테고 떨어지는 지지율 소리에 의원들은 좌불안석일 것이다</span></div>
+        <div class="line-k"><span>초안</span><span class="vv" data-v="v1">야당 지지자들은 문 <del>도표</del>의 무능에 진절머리를 낼 테고 떨어지는 지지율 소리에 <del>요원</del>들은 좌불안석일 것이다</span><span class="vv" data-v="v2" hidden>야당 지지자들은 문 대표의 무능에 진절머리를 낼 테고 떨어지는 지지율 소리에 의원들은 <del>자</del>불안석일 것이다.</span></div>
+        <ul class="facts vv" data-v="v1">
+          <li><span>단어를 같은 글자 수의 다른 명사로 바꿈</span><span class="n">408/408</span></li>
+          <li><span>한 음절만 다른 치환 (Eval)</span><span class="n">84%</span></li>
+          <li><span>Whisper가 음성만으로 복원 (Test, 정상 구간 훼손 5.45%)</span><span class="n">96.9%</span></li>
+        </ul>
+        <ul class="facts vv" data-v="v2" hidden>
+          <li><span>Whisper large-v3-turbo가 만든 초안</span><span class="n">205개</span></li>
+          <li><span>Qwen2.5-Omni-3B가 만든 초안</span><span class="n">204개</span></li>
+          <li><span>초안 그대로 냈을 때 CER</span><span class="n">11.77%</span></li>
+        </ul>
+      </div>
+      <div class="metric-pair">
+        <div class="card"><span class="tag">얼마나 고쳤나</span><h3>오류 복원률, 교정 정밀도</h3></div>
+        <div class="card"><span class="tag">얼마나 망쳤나</span><h3>정상 문자 훼손률, Clean 변경률</h3></div>
+      </div>
+    </div>
+    <div>
+      <p class="kicker"><b>02-1</b>Challenge Design</p>
+      <h2>합성 오류 대신 실제 ASR 출력을 초안으로 씁니다</h2>
+      <p class="lede">v1의 합성 오류는 단순 규칙으로도 풀렸습니다.<br>v2는 실제 ASR 출력을 초안으로 씁니다.</p>
+      <div class="keyfacts"><span class="chip">Train 472</span><span class="chip">Public Eval 409</span><span class="chip">Private Test 1,750</span><span class="chip">화자, 문장 분리</span><span class="chip">순위: Micro CER</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02-2 PIPELINE -->
+<section id="pipeline" data-sec="design" data-num="02-2">
+  <div class="wrap">
+    <div class="row" style="align-items:end;margin-bottom:clamp(18px,3vh,32px)">
+      <div>
+        <p class="kicker"><b>02-2</b>Pipeline</p>
+        <h2>정답은 낭독 대본, 초안은 같은 녹음의 ASR 출력입니다</h2>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="pipe" id="pipe" aria-label="데이터와 채점 흐름">
+        <div class="pn" data-step="0"><b>녹음</b><small>Zeroth Korean 한국어 낭독 음성</small><div class="say">음성: …의원들은 좌불안석일 것이다</div></div>
+        <div class="arr" data-step="2"><i></i></div>
+        <div class="pn" data-step="2"><b>ASR 초안 생성</b><small>발화 ID 해시로 Whisper 또는 Qwen2.5-Omni 배정</small><div class="say">…의원들은 <del>자</del>불안석일 것이다.</div></div>
+        <div class="arr" data-step="3"><i></i></div>
+        <div class="pn" data-step="3"><b>교정 시스템</b><small>참가자가 만든 모델.<br>녹음과 초안을 함께 받음</small><div class="say">녹음 + 초안</div></div>
+        <div class="arr" data-step="4"><i></i></div>
+        <div class="pn" data-step="4"><b>교정 전사</b><small>틀린 글자만 고친 출력</small><div class="say ok">…의원들은 <ins>좌</ins>불안석일 것이다</div></div>
+        <div class="arr" data-step="5"><i></i></div>
+        <div class="pn score" data-step="5"><b>채점</b><small>교정 전사와 정답을 글자 단위로 비교</small><div class="say">Micro CER<br>오류 복원률<br>정상 문자 훼손률</div></div>
+        <div class="pn ref" data-step="1"><b>정답 (낭독 대본)</b><small>녹음할 때 읽은 문장</small><div class="say ok">…의원들은 좌불안석일 것이다</div></div>
+        <div class="arr long" data-step="5"><i></i><span>정답은 채점에만 사용 (Private Test 정답은 비공개)</span></div>
+      </div>
+      <div class="pipe-ctl"><button type="button" class="pill ghost sm" id="pipe-btn">다시 재생</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 RELATED WORKS -->
+<section id="related" data-sec="related" data-num="03">
+  <div class="wrap row">
+    <div>
+      <p class="kicker"><b>03</b>Related Works</p>
+      <h2>기존 ASR 교정 연구는 대부분 텍스트만 입력으로 씁니다</h2>
+      <p class="lede">N-best 재채점부터 LLM 교정(GER)까지, 입력은 대부분 텍스트입니다.</p>
+      <p style="margin-top:20px"><a class="more" href="#references">참고문헌 →</a></p>
+    </div>
+    <div class="panel">
+      <div class="lanes">
+        <div class="lane"><span>텍스트 교정</span><div class="track">
+          <div class="node"><b>2019 ICASSP</b>Spelling correction for E2E ASR</div>
+          <div class="node"><b>2021 NeurIPS</b>FastCorrect</div>
+          <div class="node"><b>2023 NeurIPS</b>HyPoradise</div>
+          <div class="node"><b>2024 SLT</b>GenSEC Challenge</div></div></div>
+        <div class="lane"><span>여러 ASR 모델, 음성 결합</span><div class="track">
+          <div class="node"><b>1997 ASRU</b>ROVER</div>
+          <div class="node"><b>2023 EMNLP</b>Whispering LLaMA</div>
+          <div class="node"><b>2024 ICLR</b>UADF</div>
+          <div class="node"><b>2024 ACL Findings</b>ClozeGER</div></div></div>
+        <div class="lane"><span>오류 분석, 평가</span><div class="track">
+          <div class="node"><b>2017 ACL</b>ERRANT</div>
+          <div class="node"><b>2024 FAccT</b>Careless Whisper</div>
+          <div class="node"><b>2025 ASRU</b>RLLM-CF</div></div></div>
+      </div>
+      <div class="gap-card">
+        <h3>이 프로젝트가 다루는 부분</h3>
+        <ul><li>N-best가 아닌 최신 ASR 모델의 1-best 초안</li><li>텍스트 교정과 음성 교정을 같은 조건에서 비교</li><li>고친 글자와 망친 글자를 따로 평가</li><li>한국어 ASR 교정 (저희 문헌 조사에서 동료 심사 논문을 찾지 못함)</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 METHOD -->
+<section id="method" data-sec="method" data-num="04-1">
+  <div class="wrap">
+    <div class="row" style="align-items:end;margin-bottom:clamp(18px,3vh,32px)">
+      <div>
+        <p class="kicker"><b>04-1</b>Proposed Method</p>
+        <h2>여러 ASR 모델이 동의할 때만 고칩니다</h2>
+      </div>
+      <p class="lede" style="margin:0">Selective Acoustic Uncertainty Gating<br>결과가 갈리는 짧은 구간만 후보로 두고, 받아들일지만 학습합니다.</p>
+    </div>
+    <div class="panel">
+      <p class="principle"><span class="chip">기본값</span><span>기준 전사를 <strong>그대로 두고</strong>, 규칙을 통과한 곳만 <strong>고칩니다</strong>.</span></p>
+      <div class="pipe mpipe" id="mpipe" aria-label="교정 흐름 예시, Public Eval 601a22f6">
+        <div class="pn" data-step="0"><b>원음</b><small>Public Eval 601a22f6</small><div class="say">음성 1개</div></div>
+        <div class="arr" data-step="1"><i></i></div>
+        <div class="pn" data-step="1"><b>여러 번 다시 인식</b><small>SenseVoice 5개 속도<br>Fun-ASR 3개 속도<br>제공된 초안</small><div class="say">생<del>성</del> / 생<ins>산</ins></div></div>
+        <div class="arr" data-step="2"><i></i></div>
+        <div class="pn" data-step="2"><b>글자 정렬</b><small>기준 전사와 맞춰<br>갈리는 구간만 후보</small><div class="say">대량으로 생<mark>□</mark>되는</div></div>
+        <div class="arr" data-step="3"><i></i></div>
+        <div class="pn" data-step="3"><b>원음 대조</b><small>Qwen3-ASR<br>두 문장의 로그우도</small><div class="say">생성 vs 생산</div></div>
+        <div class="arr" data-step="4"><i></i></div>
+        <div class="pn" data-step="4"><b>채택 규칙</b><small>Train 472로 학습한<br>로지스틱 선택기</small><div class="say">✓ 점수 ≥ 0.72<br>✓ 두 계열 지지<br>✓ 실제 출력에 있음</div></div>
+        <div class="arr" data-step="5"><i></i></div>
+        <div class="pn" data-step="5"><b>출력</b><small>나머지는<br>기준 전사 유지</small><div class="say ok">대량으로 생<ins>산</ins>되는 올리브유</div></div>
+      </div>
+      <div class="pipe-ctl"><button type="button" class="pill ghost sm" id="mpipe-btn">다시 재생</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04-2 METHOD: ABLATION OF STAGES -->
+<section id="method2" data-sec="method" data-num="04-2">
+  <div class="wrap">
+    <div class="row" style="align-items:end;margin-bottom:clamp(18px,3vh,32px)">
+      <div>
+        <p class="kicker"><b>04-2</b>Proposed Method: What Each Part Added</p>
+        <h2>한 단계씩 더해<br>오류를 231자에서 146자로</h2>
+      </div>
+      <p class="lede" style="margin:0">맞던 글자 훼손도 33자에서 20자로 줄었습니다.</p>
+    </div>
+    <div class="panel">
+      <div class="card" style="padding:clamp(18px,2.4vw,32px)">
+        <p class="tag" style="margin-bottom:10px">Public Eval 409, 오류 글자 수</p>
+        <div class="evo" id="evo" aria-label="Public Eval 오류 글자 수 변화"></div>
+      </div>
+      <p class="note" style="margin-top:14px">개발 중 Public Eval을 확인했기 때문에 Private Test를 함께 보고합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05-1 RESULTS -->
+<section id="results" data-sec="results" data-num="05-1">
+  <div class="wrap row">
+    <div>
+      <p class="kicker"><b>05-1</b>Results: Leaderboard</p>
+      <h2>가장 좋은 단일 ASR 모델보다 오류가 38~49% 적습니다</h2>
+      <div class="side-stats">
+        <div class="card"><span class="tag">Team 03, Public Eval 409</span><p>CER <strong>0.81%</strong><br>맞던 글자 훼손 <strong>0.12%</strong></p></div>
+        <div class="card"><span class="tag">Private Test 1,750</span><p>Team 03 <strong>1.07%</strong>, SenseVoiceSmall <strong>1.73%</strong></p></div>
+      </div>
+      <p class="note">0.81%는 운영자 측정값, 등록 기록은 1.28%</p>
+    </div>
+    <div class="panel">
+      <p class="tag" style="margin-bottom:6px">Public Eval Micro CER (낮을수록 좋음)</p>
+      <div class="chart" id="board" role="img" aria-label="Public Eval Micro CER, 입력별"></div>
+      <div class="legend"><span><i style="background:#5a7bb3"></i>교정 시스템</span><span><i style="background:#8fa8c4"></i>음성만</span><span><i style="background:#c9b49a"></i>초안만</span><span><i style="border-left:2px dashed var(--red);border-radius:0;width:2px"></i>Copy (초안 그대로) 11.77%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05-2 WHY TEXT-ONLY -->
+<section id="ablation" data-sec="results" data-num="05-2">
+  <div class="wrap row">
+    <div>
+      <p class="kicker"><b>05-2</b>Results: Text-only Correction</p>
+      <h2>텍스트만 보는 교정을 따로 측정한 이유</h2>
+      <ol class="reasons">
+        <li><span><b>기존 연구 방식과 비교</b></span></li>
+        <li><span><b>텍스트 교정의 한계</b></span></li>
+        <li><span><b>입력만 바꾼 비교</b></span></li>
+      </ol>
+    </div>
+    <div class="panel stack">
+      <div class="card">
+        <span class="tag">Qwen2.5-Omni-3B, 입력만 다름</span>
+        <table class="matrix"><thead><tr><th>입력</th><th style="text-align:right">Micro CER</th></tr></thead>
+        <tbody><tr><td>Copy (초안 그대로)</td><td class="num">11.77%</td></tr><tr><td>초안만</td><td class="num">18.22%</td></tr><tr><td>음성만</td><td class="num">13.94%</td></tr><tr class="hl"><td>음성 + 초안</td><td class="num">13.54%</td></tr></tbody></table>
+      </div>
+      <div class="card">
+        <span class="tag">텍스트만 보는 교정, 모델별</span>
+        <div class="ladder" id="ladder"></div>
+        <p class="note">환각 발화 하나를 빼도 LLM 7.1~7.3%, Copy 8.59%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05-3 WHAT AUDIO ADDS -->
+<section id="audio" data-sec="results" data-num="05-3">
+  <div class="wrap row flip">
+    <div class="panel stack">
+      <div class="card">
+        <span class="tag">Eval 전체: 텍스트로는 못 고치는 환각 초안</span>
+        <div class="line-k" style="margin-top:4px"><span>정답</span><span>앵커 한 고등학교가 얼마 전 이 학년 학부모들에게 발송한 가정통신문입니다 (31자)</span></div>
+        <div class="line-k"><span>초안</span><span class="halluc">안녕하세요. 학부모님, 안녕하세요. 학교에서 중요한 정보를 전달해 드리겠습니다… (592자)</span></div>
+        <div class="line-k"><span>결과</span><span>텍스트 교정 LLM <strong>577~579</strong>자 오류, Soniox <strong>0</strong>자</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">음성 추가 실험, Micro CER</span>
+        <div class="chart" id="pilot" style="margin-top:6px" aria-label="음성 추가 실험 Micro CER 비교"></div>
+      </div>
+    </div>
+    <div>
+      <p class="kicker"><b>05-3</b>Results: Adding Audio</p>
+      <h2>같은 모델에 음성을 더하자 CER이 낮아졌습니다</h2>
+      <p class="lede">Gemini 3.1 Pro<br>초안만 7.40% → 음성 + 초안 <strong>6.41%</strong></p>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 06 FEEDBACK -->
+<section id="feedback" data-sec="feedback" data-num="06">
+  <div class="wrap">
+    <p class="kicker"><b>06</b>Feedback</p>
+    <h2>중간 발표 피드백과 반영 내용</h2>
+    <table class="fb">
+      <thead><tr><th>피드백</th><th>반영 내용</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td>ASR 교정은 오래된 주제이고, 성능이 좋아지는 경향이 보이지 않는다</td><td>텍스트 교정 정체, 음성 추가 시 개선 (05-2, 05-3)</td><td><span class="chip green">반영</span></td></tr>
+        <tr><td>실제로 어떤 상황에서 어떤 초안을 쓰는지 모르겠다</td><td>녹취 검수, 실시간 자막 확정 (01)</td><td><span class="chip blue">상황 정의</span></td></tr>
+        <tr><td>처음부터 잘 인식하는 모델을 쓰면 되지 않나</td><td>단일 ASR 모델보다 오류 38~49% 감소 (05-1)</td><td><span class="chip green">반영</span></td></tr>
+        <tr><td>Qwen ASR 등 한국어 모델을 모두 비교해 보자</td><td>9개 모델, 11개 설정 비교 (05-1)</td><td><span class="chip green">반영</span></td></tr>
+        <tr><td>API로 교정해 보자 (terra, sol, luna)</td><td>terra, sol, Claude 전체 측정, Gemini 음성 실험 (05-2, 05-3)</td><td><span class="chip green">반영</span></td></tr>
+        <tr><td>다른 언어는 어떤가</td><td>FLEURS로 확장 예정 (07)</td><td><span class="chip">계획</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 07 CONCLUSION -->
+<section id="conclusion" data-sec="conclusion" data-num="07">
+  <div class="wrap row">
+    <div>
+      <p class="kicker"><b>07</b>Conclusion</p>
+      <h2>ASR 모델이 좋아져도 그 출력은 누군가 검수할 초안입니다</h2>
+      <p class="closing">그래서 초안에서 틀린 곳만 골라 고치는 모델이 계속 필요합니다.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="pill" href="./index.html#baselines">리더보드 보기</a><a class="pill ghost" href="https://github.com/jhparktime/TURST-YOUR-EARS">GitHub 저장소</a></div>
+    </div>
+    <div class="panel">
+      <div class="answers">
+        <div class="card"><b>RQ1 텍스트만 볼 때</b><p>최신 LLM도 Copy보다 1.3~1.5%p</p></div>
+        <div class="card"><b>RQ2 음성을 함께 쓸 때</b><p>오류 38~49% 감소, 훼손 0.12%</p></div>
+      </div>
+      <ul class="next">
+        <li><b>의의</b>한국어 교정 벤치마크와 기준선</li>
+        <li><b>음성 LLM 전체 측정</b>Eval 전체와 Private Test로 확장</li>
+        <li><b>맥락 정보 추가</b>회의 안건, 용어 목록 입력</li>
+        <li><b>다국어, 숫자 표기</b>FLEURS, 숫자 표기 보조 CER</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references" data-sec="conclusion" data-num="08">
+  <div class="wrap">
+    <p class="kicker"><b>08</b>References</p>
+    <h2>참고문헌</h2>
+    <ol class="refs">
+      <li><span><a href="https://www.nist.gov/node/643126">A post-processing system to yield reduced word error rates: ROVER</a><small>Fiscus, IEEE ASRU 1997</small></span></li>
+      <li><span><a href="https://arxiv.org/abs/1902.07178">A spelling correction model for end-to-end speech recognition</a><small>Guo, Sainath, Weiss, ICASSP 2019</small></span></li>
+      <li><span><a href="https://arxiv.org/abs/2105.03842">FastCorrect: Fast error correction with edit alignment for ASR</a><small>Leng et al., NeurIPS 2021</small></span></li>
+      <li><span><a href="https://arxiv.org/abs/2309.15701">HyPoradise: An open baseline for generative speech recognition with LLMs</a><small>Chen et al., NeurIPS 2023 Datasets and Benchmarks</small></span></li>
+      <li><span><a href="https://arxiv.org/abs/2409.09785">LLM-based generative error correction: A challenge and baselines (GenSEC)</a><small>Yang et al., IEEE SLT 2024</small></span></li>
+      <li><span><a href="https://aclanthology.org/2023.emnlp-main.618">Whispering LLaMA: A cross-modal generative error correction framework</a><small>Radhakrishnan et al., EMNLP 2023</small></span></li>
+      <li><span><a href="https://arxiv.org/abs/2402.05457">It's never too late: Fusing acoustic information into LLMs for ASR (UADF)</a><small>Chen et al., ICLR 2024</small></span></li>
+      <li><span><a href="https://aclanthology.org/2024.findings-acl.37">Listen again and choose the right answer (ClozeGER)</a><small>Hu et al., Findings of ACL 2024</small></span></li>
+      <li><span><a href="https://aclanthology.org/P17-1074/">Automatic annotation and evaluation of error types for GEC (ERRANT)</a><small>Bryant, Felice, Briscoe, ACL 2017</small></span></li>
+      <li><span><a href="https://arxiv.org/abs/2402.08021">Careless Whisper: Speech-to-text hallucination harms</a><small>Koenecke et al., ACM FAccT 2024</small></span></li>
+      <li><span><a href="https://arxiv.org/abs/2505.24347">Fewer hallucinations, more verification: A three-stage LLM-based framework for ASR error correction</a><small>Fang et al., IEEE ASRU 2025</small></span></li>
+      <li><span><a href="https://arxiv.org/abs/2212.04356">Robust speech recognition via large-scale weak supervision (Whisper)</a><small>Radford et al., ICML 2023</small></span></li>
+      <li><span><a href="https://www.openslr.org/40/">Zeroth Korean (OpenSLR SLR40)</a><small>한국어 낭독 음성 코퍼스, CC BY 4.0</small></span></li>
+      <li><span><a href="https://doi.org/10.3390/app10196936">KsponSpeech: Korean spontaneous speech corpus for ASR</a><small>Bang et al., Applied Sciences 2020</small></span></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer id="end" data-sec="end" data-num="">
+  <div class="wrap">
+    <div class="foot-word">Trust Your Ears</div>
+    <div class="foot-row"><span><span>Team 03 박재현, 이재왕</span><span>Ajou University 음성인식 2026</span><span>음성과 전사: Zeroth Korean (CC BY 4.0)</span></span><span><a href="./index.html">챌린지 홈</a><a href="./presentation.html">Method &amp; Results</a><a href="https://github.com/jhparktime/TURST-YOUR-EARS">GitHub</a></span></div>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+const grow=(node,prop,value)=>requestAnimationFrame(()=>requestAnimationFrame(()=>node.style[prop]=value));
+
+// Hero waveform: peak envelope of Public Eval 601a22f6ff80b3227f4e (equal time bins); highlighted bins mark the corrected word.
+const peaks=[0,0,1.3,1.7,7.7,5.7,8.8,11.1,16,10.7,1.3,.2,2,5.3,13.5,5.8,5.7,6.8,6.9,1.7,2.4,2.2,3.8,3.4,1.7,3.5,4.9,4,2.7,4.9,2.8,8.4,10,4.4,.5,1.4,3.5,2.9,5.4,5.6,10.8,3.2,2.1,2.7,4.3,2.4,2.2,7.5,2,0];
+peaks.forEach((p,i)=>{const b=el('i',i>=13&&i<=18?'hot':'');b.style.height=Math.max(4,p/16*100)+'%';$('wave').append(b);});
+
+// Team 03 method evolution on Public Eval (character errors).
+[['등록 제출 (1.28%)','CTC 후보 + 로지스틱 선택기',231],['+ ROVER','여러 속도 결과를 투표로 합침',181],['+ 불확실성 게이트','SenseVoice가 망설인 구간만 후보',166],['+ 원음 대조 (최종)','Qwen3-ASR 로그우도, 두 계열 지지',146]].forEach(([name,sub,n],i,a)=>{
+  const row=el('div','evo-row'+(i===a.length-1?' best':''));const rail=el('span','rail'),fill=el('span','fill');rail.append(fill);
+  const lab=el('span','evo-lab',name);lab.append(el('small','',sub));
+  row.append(lab,rail,el('span','val',n+'자'));$('evo').append(row);grow(fill,'width',n/250*100+'%');
+});
+
+// Bar chart: rows of [label, value %, class]; a string starts a group. Bars past max are capped.
+function bars(target,rows,max,refValue,refLabel){
+  const box=$(target);
+  rows.forEach(r=>{
+    if(typeof r==='string'){box.append(el('div','c-group',r));return;}
+    const [label,v,cls]=r,row=el('div','c-row '+cls),rail=el('span','rail'),fill=el('span','fill');
+    if(v>max)fill.classList.add('cut');rail.append(fill);row.append(el('span','',label),rail,el('span','val',v.toFixed(2)+'%'));box.append(row);
+    grow(fill,'width',Math.min(v,max)/max*100+'%');
+  });
+  const ax=el('div','c-row c-axis'),scale=el('span','rail');
+  for(let t=0;t<=max;t+=max/4){const k=el('i','',t+'%');k.style.left=t/max*100+'%';scale.append(k);}
+  ax.append(el('span'),scale,el('span'));box.append(ax);
+  if(refValue!==undefined){
+    const rail=box.querySelector('.c-row .rail'),ref=el('div','c-ref');ref.append(el('span','',refLabel));box.append(ref);
+    const place=()=>{const b=box.getBoundingClientRect(),r=rail.getBoundingClientRect();ref.style.left=(r.left-b.left+r.width*refValue/max)+'px';};
+    place();addEventListener('resize',place);
+  }
+}
+bars('board',[
+  '교정 시스템',['Team 03 (운영자 측정)',.81,'ours'],['Hellcat (등록 1위)',.89,'both'],
+  '음성만',['SenseVoiceSmall',1.60,'audio'],['Fun-ASR MLT Nano',3.31,'audio'],['Qwen3-ASR 1.7B',4.49,'audio'],['Whisper large-v3-turbo',6.19,'audio'],['Soniox v6 (상용 API)',6.62,'audio'],['Qwen2.5-Omni-3B',13.94,'audio'],
+  '초안만',['claude-opus-5-5',10.28,'draft'],['gpt-6.1-terra',10.30,'draft'],['gpt-6.2-sol',10.47,'draft'],['Qwen2.5-Omni-3B',18.22,'draft']
+],20,11.77,'Copy 11.77%');
+bars('pilot',[
+  ['Gemini, 음성+초안',6.41,'ours'],['Gemini, 초안만',7.40,'draft'],['GPT terra, 초안만',7.04,'draft'],['Claude Opus, 초안만',7.09,'draft'],['GPT sol, 초안만',7.18,'draft'],['Soniox v6, 음성만',7.99,'audio'],['Copy',8.78,'over']
+],10);
+
+// Text-only correction by model size.
+[['Qwen 3B',18.22,'#6950EF','qwen'],['Copy',11.77,'#c9ced5',''],['GPT sol',10.47,'#10A37F','openai'],['GPT terra',10.30,'#10A37F','openai'],['Claude Opus',10.28,'#D97757','claude']].forEach(([name,v,color,logo])=>{
+  const d=el('div'),col=el('span','col'),lab=el('span','lab');col.style.background=color;
+  const img=el('img');img.alt='';img.width=img.height=16;if(logo)img.src='assets/logos/'+logo+'.svg';else img.style.visibility='hidden';lab.append(img);
+  lab.append(name);d.append(el('span','val',v.toFixed(2)+'%'),col,lab);$('ladder').append(d);grow(col,'height',v/20*100+'%');
+});
+
+// v1/v2 switch: cycles every 4 s until the viewer clicks; stays still under reduced motion.
+const vs=$('vswitch'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let vTimer=null;
+function showV(v){vs.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));vs.querySelectorAll('.vv').forEach(n=>n.hidden=n.dataset.v!==v);}
+vs.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{clearInterval(vTimer);showV(b.dataset.v);}));
+if(!reduce)vTimer=setInterval(()=>showV(vs.querySelector('[aria-pressed=true]').dataset.v==='v1'?'v2':'v1'),4000);
+
+// Pipeline: lights each step in order when the section comes into view; replay with the button.
+function stepper(id,last){
+  const els=[...$(id).children];let timers=[];
+  const show=k=>els.forEach(n=>{const st=+n.dataset.step;n.classList.toggle('on',st<=k);n.classList.toggle('now',st===k&&n.classList.contains('pn'));});
+  const play=()=>{timers.forEach(clearTimeout);timers=[];els.forEach(n=>n.classList.remove('on','now'));
+    if(reduce){show(last);return;}
+    for(let k=0;k<=last;k++)timers.push(setTimeout(()=>show(k),400+k*1100));};
+  els.forEach(n=>{if(n.classList.contains('pn')&&id==='mpipe')n.addEventListener('click',()=>{timers.forEach(clearTimeout);show(+n.dataset.step);});});
+  $(id+'-btn').addEventListener('click',play);
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){play();o.disconnect();}},{threshold:.5}).observe($(id));
+}
+stepper('pipe',5);stepper('mpipe',5);
+
+// Section tracking, counter and keyboard paging (footer included as the last stop).
+const stops=[...document.querySelectorAll('main>section,footer')];
+const navLinks=[...document.querySelectorAll('.bar nav a')];
+let current=0;
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(!e.isIntersecting)return;current=stops.indexOf(e.target);
+    $('count').textContent=e.target.dataset.num?e.target.dataset.num+' / 08':'';
+    navLinks.forEach(a=>a.setAttribute('aria-current',String(a.dataset.sec===e.target.dataset.sec)));});
+},{rootMargin:'-45% 0px -50% 0px'});
+stops.forEach(s=>io.observe(s));
+addEventListener('scroll',()=>$('head').classList.toggle('scrolled',scrollY>8),{passive:true});
+function go(i){i=Math.max(0,Math.min(stops.length-1,i));stops[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select'))return;
+  const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];
+  if(d){e.preventDefault();go(current+d);}
+  if(e.key==='Home'){e.preventDefault();go(0);}
+  if(e.key==='End'){e.preventDefault();go(stops.length-1);}
+});
+</script>
+</body></html>

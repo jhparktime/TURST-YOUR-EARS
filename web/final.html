@@ -445,7 +445,7 @@ footer{background:#0b0c0e;color:#9aa0a8;padding:clamp(48px,8vh,90px) 0 28px;over
         <div class="arr" data-step="5"><i></i></div>
         <div class="pn score" data-step="5"><b>채점</b><small>교정 전사와 정답을 글자 단위로 비교</small><div class="say">Micro CER<br>오류 복원률<br>정상 문자 훼손률</div></div>
         <div class="pn ref" data-step="1"><b>정답 (낭독 대본)</b><small>녹음할 때 읽은 문장</small><div class="say ok">…의원들은 좌불안석일 것이다</div></div>
-        <div class="arr long" data-step="5"><i></i><span>정답은 채점에만 사용 (Private Test 정답은 비공개)</span></div>
+        <div class="arr long" data-step="5"><i></i><span>Private Test 정답은 비공개, 채점에만 사용</span></div>
       </div>
       <div class="pipe-ctl"><button type="button" class="pill ghost sm" id="pipe-btn">다시 재생</button></div>
     </div>
@@ -457,8 +457,8 @@ footer{background:#0b0c0e;color:#9aa0a8;padding:clamp(48px,8vh,90px) 0 28px;over
   <div class="wrap row">
     <div>
       <p class="kicker"><b>03</b>Related Works</p>
-      <h2>기존 ASR 교정 연구는 대부분 텍스트만 입력으로 씁니다</h2>
-      <p class="lede">N-best 재채점부터 LLM 교정(GER)까지, 입력은 대부분 텍스트입니다.</p>
+      <h2>기존 ASR 교정은 대부분 원음을 다시 보지 않습니다</h2>
+      <p class="lede">LLM 교정(GER)을 비롯해, 교정 단계에서 원음을 다시 보지 않는 연구가 많습니다.</p>
       <p style="margin-top:20px"><a class="more" href="#references">참고문헌 →</a></p>
     </div>
     <div class="panel">
@@ -480,7 +480,7 @@ footer{background:#0b0c0e;color:#9aa0a8;padding:clamp(48px,8vh,90px) 0 28px;over
       </div>
       <div class="gap-card">
         <h3>이 프로젝트가 다루는 부분</h3>
-        <ul><li>N-best가 아닌 최신 ASR 모델의 1-best 초안</li><li>텍스트 교정과 음성 교정을 같은 조건에서 비교</li><li>고친 글자와 망친 글자를 따로 평가</li><li>한국어 ASR 교정 (저희 문헌 조사에서 동료 심사 논문을 찾지 못함)</li></ul>
+        <ul><li>N-best가 아닌 최신 ASR 모델의 1-best 초안</li><li>텍스트 교정과 음성 교정을 같은 조건에서 비교</li><li>고친 글자와 망친 글자를 따로 평가</li><li>음성 교정과 텍스트 교정을 같은 조건에서 비교한 한국어 연구 (저희 조사에서 찾지 못함)</li></ul>
       </div>
     </div>
   </div>
@@ -524,7 +524,7 @@ footer{background:#0b0c0e;color:#9aa0a8;padding:clamp(48px,8vh,90px) 0 28px;over
         <p class="kicker"><b>04-2</b>Proposed Method: What Each Part Added</p>
         <h2>한 단계씩 더해<br>오류를 231자에서 146자로</h2>
       </div>
-      <p class="lede" style="margin:0">맞던 글자 훼손도 33자에서 20자로 줄었습니다.</p>
+      <p class="lede" style="margin:0">망친 글자도 54자에서 20자로 줄었습니다.</p>
     </div>
     <div class="panel">
       <div class="card" style="padding:clamp(18px,2.4vw,32px)">
@@ -570,7 +570,7 @@ footer{background:#0b0c0e;color:#9aa0a8;padding:clamp(48px,8vh,90px) 0 28px;over
     </div>
     <div class="panel stack">
       <div class="card">
-        <span class="tag">Qwen2.5-Omni-3B, 입력만 다름</span>
+        <span class="tag">Qwen2.5-Omni-3B, 입력과 지시문만 다름</span>
         <table class="matrix"><thead><tr><th>입력</th><th style="text-align:right">Micro CER</th></tr></thead>
         <tbody><tr><td>Copy (초안 그대로)</td><td class="num">11.77%</td></tr><tr><td>초안만</td><td class="num">18.22%</td></tr><tr><td>음성만</td><td class="num">13.94%</td></tr><tr class="hl"><td>음성 + 초안</td><td class="num">13.54%</td></tr></tbody></table>
       </div>
@@ -615,8 +615,8 @@ footer{background:#0b0c0e;color:#9aa0a8;padding:clamp(48px,8vh,90px) 0 28px;over
     <table class="fb">
       <thead><tr><th>피드백</th><th>반영 내용</th><th>상태</th></tr></thead>
       <tbody>
-        <tr><td>ASR 교정은 오래된 주제이고, 성능이 좋아지는 경향이 보이지 않는다</td><td>텍스트 교정 정체, 음성 추가 시 개선 (05-2, 05-3)</td><td><span class="chip green">반영</span></td></tr>
-        <tr><td>실제로 어떤 상황에서 어떤 초안을 쓰는지 모르겠다</td><td>녹취 검수, 실시간 자막 확정 (01)</td><td><span class="chip blue">상황 정의</span></td></tr>
+        <tr><td>ASR 교정은 오래된 주제이고, 성능이 좋아지는 경향이 보이지 않는다</td><td>텍스트 교정은 Copy보다 1.5%p 안쪽, 음성 추가 시 개선 (05-2, 05-3)</td><td><span class="chip green">반영</span></td></tr>
+        <tr><td>실제로 어떤 상황에서 어떤 초안을 쓰는지 모르겠다</td><td>회의, 강의 녹취 검수 (01)</td><td><span class="chip blue">상황 정의</span></td></tr>
         <tr><td>처음부터 잘 인식하는 모델을 쓰면 되지 않나</td><td>단일 ASR 모델보다 오류 38~49% 감소 (05-1)</td><td><span class="chip green">반영</span></td></tr>
         <tr><td>Qwen ASR 등 한국어 모델을 모두 비교해 보자</td><td>9개 모델, 11개 설정 비교 (05-1)</td><td><span class="chip green">반영</span></td></tr>
         <tr><td>API로 교정해 보자 (terra, sol, luna)</td><td>terra, sol, Claude 전체 측정, Gemini 음성 실험 (05-2, 05-3)</td><td><span class="chip green">반영</span></td></tr>
@@ -637,8 +637,8 @@ footer{background:#0b0c0e;color:#9aa0a8;padding:clamp(48px,8vh,90px) 0 28px;over
     </div>
     <div class="panel">
       <div class="answers">
-        <div class="card"><b>RQ1 텍스트만 볼 때</b><p>최신 LLM도 Copy보다 1.3~1.5%p</p></div>
-        <div class="card"><b>RQ2 음성을 함께 쓸 때</b><p>오류 38~49% 감소, 훼손 0.12%</p></div>
+        <div class="card"><b>RQ1 텍스트만 볼 때</b><p>최신 LLM도 Copy보다 1.3~1.5%p 낮춤</p></div>
+        <div class="card"><b>RQ2 음성을 함께 쓸 때</b><p>같은 Gemini, 7.40% → 6.41%</p></div>
       </div>
       <ul class="next">
         <li><b>의의</b>한국어 교정 벤치마크와 기준선</li>
@@ -718,7 +718,7 @@ function bars(target,rows,max,refValue,refLabel){
 }
 bars('board',[
   '교정 시스템',['Team 03 (운영자 측정)',.81,'ours'],['Hellcat (등록 1위)',.89,'both'],
-  '음성만',['SenseVoiceSmall',1.60,'audio'],['Fun-ASR MLT Nano',3.31,'audio'],['Qwen3-ASR 1.7B',4.49,'audio'],['Whisper large-v3-turbo',6.19,'audio'],['Soniox v6 (상용 API)',6.62,'audio'],['Qwen2.5-Omni-3B',13.94,'audio'],
+  '음성만',['SenseVoiceSmall',1.60,'audio'],['Fun-ASR MLT Nano',3.31,'audio'],['Qwen3-ASR 1.7B (BF16)',4.49,'audio'],['Whisper large-v3-turbo',6.19,'audio'],['Soniox v6 (상용 API)',6.62,'audio'],['Qwen2.5-Omni-3B',13.94,'audio'],
   '초안만',['claude-opus-5-5',10.28,'draft'],['gpt-6.1-terra',10.30,'draft'],['gpt-6.2-sol',10.47,'draft'],['Qwen2.5-Omni-3B',18.22,'draft']
 ],20,11.77,'Copy 11.77%');
 bars('pilot',[

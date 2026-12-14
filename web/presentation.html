@@ -118,7 +118,7 @@ pre{background:#f9fafb;border:1px solid var(--line);padding:18px;white-space:pre
 <figcaption>최종 후보는 맞던 16,684자 중 20자를 훼손했고, 이전 불확실성 게이트는 33자를 훼손했습니다. Hellcat (@p030610)의 훼손률은 0.0599%였습니다.</figcaption></figure>
 <figure class="prose figure" id="rigor"><h3>같은 20화자에서 비교한 CER 차이</h3><p class="note">점은 최종 후보 CER에서 비교 대상 CER를 뺀 값이고 선은 95% 신뢰구간입니다. 공통 축은 −0.40 ~ +0.05%p이며 세로 점선은 0입니다.</p><div id="forest"></div>
 <figcaption>화자 단위 쌍체 부트스트랩 1,000회, seed 42. p값은 다중비교 보정 전이며 이전 연구에서도 사용한 Public Eval의 탐색적 비교입니다.</figcaption></figure>
-<div class="prose body-copy"><h3>별도 평가 · Private Test</h3><p>최종 후보는 1,750발화에서 <strong>795오류(CER 1.0692%)</strong>, 정상 문자 훼손률 0.1470%였습니다. 공개 비교표에 표시된 13개 시스템 중 가장 낮은 CER이며, Hellcat (@p030610)의 이 분할 측정값은 없습니다.</p><div class="links"><a href="./index.html?split=test#baselines">Private Test 전체 표 ↗</a><a href="./index.html?split=eval#baselines">Public Eval 전체 표 ↗</a></div></div></section>
+<div class="prose body-copy"><h3>별도 평가 · Private Test</h3><p>최종 후보는 1,750발화에서 <strong>795오류(CER 1.0692%)</strong>, 정상 문자 훼손률 0.1470%였습니다. 비교한 14개 시스템 중 CER가 가장 낮았습니다. 운영자가 Hellcat의 공개 Whisper 4종만 결합한 결과는 1,732오류(CER 2.3293%)였습니다.</p><div class="links"><a href="./index.html?split=test#baselines">Private Test 전체 표 ↗</a><a href="./index.html?split=eval#baselines">Public Eval 전체 표 ↗</a></div></div></section>
 
 <section id="bibtex"><div class="prose"><div class="fighead"><h2>Citation</h2><button id="copy">Copy</button></div><pre id="bib">@misc{team03TrustYourEars2026,
   author = {{Team 03} and 박재현 and 이재왕},
